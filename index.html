@@ -7112,6 +7112,7 @@
         var k = Math.round(2 - q.steps / 2);   /* nearest line, 0 = top */
         if (k >= 0 && k < 5 && k !== lastLine) { lastLine = k; var L = lines[k]; L.classList.remove('pluck'); void L.getBoundingClientRect(); L.classList.add('pluck'); }
         if (!ac || ac.state !== 'running') return;
+        if (document.documentElement.classList.contains('fx-playing')) { gain.gain.setTargetAtTime(0, ac.currentTime, 0.05); return; }   /* stay quiet while a song is playing */
         var f = B4 * Math.pow(2, semi(q.steps) / 12), now = ac.currentTime;
         osc.frequency.setTargetAtTime(f, now, 0.035); osc2.frequency.setTargetAtTime(f * 2, now, 0.035);
         gain.gain.cancelScheduledValues(now); gain.gain.setTargetAtTime(0.11, now, 0.03);
@@ -7317,6 +7318,9 @@
   <script>
   (function () {
     'use strict';
+    /* no sound effects while a song is playing */
+    function songOn() { try { if (typeof audio !== 'undefined' && audio && !audio.paused) return true; } catch (e) {} return document.documentElement.classList.contains('fx-playing'); }
+    try { if (typeof window.beep === 'function') { var beep0 = window.beep; window.beep = function () { if (songOn()) return; return beep0.apply(this, arguments); }; } } catch (e) {}
     var cover = document.getElementById('player-cover'); if (!cover) return;
     var w = document.createElement('span'); w.className = 'fx-pc';
     cover.parentNode.insertBefore(w, cover);
