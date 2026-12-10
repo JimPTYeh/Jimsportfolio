@@ -2253,7 +2253,7 @@
 
         /* ---------- playable staff + saucer as the play button ---------- */
         #page-home > section > .max-w-7xl { pointer-events: none; }
-        #page-home > section > .max-w-7xl button, #page-home > section > .max-w-7xl a, #page-home > section > .max-w-7xl .hero-bilingual { pointer-events: auto; }
+        #page-home > section > .max-w-7xl button, #page-home > section > .max-w-7xl a, #page-home > section > .max-w-7xl .hero-bilingual, #page-home > section > .max-w-7xl .tag-tooltip-trigger { pointer-events: auto; }
         .fx-staff { z-index: 2 !important; pointer-events: none; touch-action: pan-y; }
         .fx-staff .hit { fill: transparent; pointer-events: auto; cursor: crosshair; }
         .fx-staff .n { pointer-events: auto; cursor: pointer; transform-box: fill-box; transform-origin: 50% 100%; }
@@ -2448,7 +2448,7 @@
       Jim's Cosmic Record Store
      </span>
      <h1 class="hero-title-serif text-5xl md:text-7xl mb-2" style="margin-top:8px;color:#fff;">
-      <span class="ital">Jim</span> PoTseng Yeh
+      <span class="tag-tooltip-trigger" data-tip="葉柏增" data-en="Jim PoTseng Yeh" style="cursor:help;"><span class="ital">Jim</span> PoTseng Yeh</span>
      </h1>
      <p class="text-2xl md:text-3xl text-gray-300 mb-4 han-name">
       葉柏增
@@ -5949,7 +5949,7 @@
         document.querySelectorAll('.tag-tooltip-trigger').forEach(el => {
             el.addEventListener('mouseenter', e => {
                 /* English page: Chinese tip. Chinese page: the tag is Chinese, so the tip is the English original */
-                tagTip.textContent = (el.hasAttribute('data-zh') && el.dataset.en) ? el.dataset.en : el.dataset.tip;
+                tagTip.textContent = (el.dataset.en && (el.hasAttribute('data-zh') || el.querySelector('[data-zh]'))) ? el.dataset.en : el.dataset.tip;
                 tagTip.style.display = 'block';
                 tagTip.style.opacity = '1';
             });
@@ -7673,7 +7673,7 @@
           var k = norm(n.nodeValue); if (!k) return;
           var t = ZH[k] || ZH[k + ' ']; if (!t) return; t = half(t);
           n.__en = n.nodeValue; n.__zh = n.nodeValue.replace(k, t.trim()); n.nodeValue = n.__zh;
-          if (p.setAttribute) { p.setAttribute('data-zh', ''); if (!p.getAttribute('title') && p.tagName !== 'BUTTON' && !p.hasAttribute('data-tip')) { p.setAttribute('title', k); p.__fxTitle = true; } }
+          if (p.setAttribute) { p.setAttribute('data-zh', ''); if (!p.getAttribute('title') && p.tagName !== 'BUTTON' && !(p.closest && p.closest('[data-tip]'))) { p.setAttribute('title', k); p.__fxTitle = true; } }
         } else if (n.__en != null && n.nodeValue === n.__zh) { n.nodeValue = n.__en; n.__en = null; if (p.removeAttribute) { p.removeAttribute('data-zh'); if (p.__fxTitle) { p.removeAttribute('title'); p.__fxTitle = false; } } }
       });
       busy = false;
