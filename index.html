@@ -2038,6 +2038,113 @@
         html.fx-zh .bilingual-text .chinese-hover { font-size: 1.2em !important; line-height: 1.75 !important; margin-top: 8px !important; }
         .fx-dh { width: 170px; } .fx-dh model-viewer { width: 170px; height: 210px; }
         @media (max-width: 760px) { .fx-dh { width: 100px; } .fx-dh model-viewer { width: 100px; height: 124px; } }
+
+        /* ---------- record rack (home) ---------- */
+        .fx-rack { position: relative; padding: 26px 0 0; user-select: none; -webkit-user-select: none; }
+        .fx-rack-row { --w: 236px; display: flex; justify-content: safe center; align-items: flex-end; gap: 0; padding: 46px 60px 26px 40px; overflow-x: auto; overflow-y: hidden; perspective: 1500px; perspective-origin: 50% 40%; scrollbar-width: none; cursor: grab; }
+        .fx-rack-row::-webkit-scrollbar { display: none; }
+        .fx-rack-row.is-drag { cursor: grabbing; }
+        .fx-rec { flex: 0 0 auto; width: var(--w); margin-right: calc(var(--w) * -.36); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; position: relative; transform-style: preserve-3d; z-index: calc(1 + var(--i)); transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+        .fx-rec:last-child { margin-right: 0; }
+        .fx-rec-in { display: block; position: relative; width: var(--w); height: var(--w); transform-style: preserve-3d; transform-origin: 0 50%; transform: rotateY(38deg); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+        .fx-rec:hover, .fx-rec:focus-visible { z-index: 50; outline: none; }
+        .fx-rec:hover .fx-rec-in, .fx-rec:focus-visible .fx-rec-in { transform: rotateY(14deg) translateY(-26px) translateZ(40px); }
+        .fx-rec-face { position: absolute; inset: 0; border-radius: 5px; overflow: hidden; box-shadow: 0 22px 46px -10px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08); }
+        .fx-rec:focus-visible .fx-rec-face { box-shadow: 0 0 0 2px var(--gold-hi), 0 22px 46px -10px rgba(0,0,0,.75); }
+        .fx-rec-face img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+        .fx-rec-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,0) 34%, rgba(4,7,20,.42) 100%); mix-blend-mode: soft-light; }
+        .fx-rec-spine { position: absolute; top: 0; bottom: 0; left: 0; width: 16px; background: var(--c); transform-origin: 0 50%; transform: rotateY(-90deg); filter: brightness(.8); }
+        .fx-rec-disc { position: absolute; top: 5%; left: 5%; width: 90%; height: 90%; border-radius: 50%; transform: translateZ(-4px); transition: transform .5s cubic-bezier(.2,.7,.2,1); background: radial-gradient(circle, var(--c) 0 17%, #0a0a0a 17.5% 19%, transparent 19.5%), repeating-radial-gradient(circle, #171717 0 2px, #050505 2px 4px); }
+        .fx-rec:hover .fx-rec-disc, .fx-rec:focus-visible .fx-rec-disc { transform: translateZ(-4px) translateX(24%); }
+        .fx-rec-name { position: absolute; left: 0; top: -34px; white-space: nowrap; font-family: var(--f-serif); font-style: italic; font-size: 15px; color: var(--gold-hi); opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+        .fx-rec:hover .fx-rec-name, .fx-rec:focus-visible .fx-rec-name { opacity: 1; transform: none; }
+        .fx-rec.is-out { opacity: 0; transform: translateY(-60px); pointer-events: none; }
+        .fx-rack-plank { height: 3px; margin: 0 3%; border-radius: 3px; background: linear-gradient(90deg, transparent, #dcb96c 12%, #f3dca2 50%, #dcb96c 88%, transparent); box-shadow: 0 0 22px rgba(220,185,108,.55), 0 30px 70px 14px rgba(51,85,214,.34); }
+        @media (max-width: 760px) { .fx-rack-row { --w: 168px; justify-content: flex-start; padding: 40px 30px 22px 18px; } }
+
+        /* pulled-out record */
+        .fx-pull { position: fixed; inset: 0; z-index: 99990; display: grid; place-items: center; padding: 24px; background: rgba(4,7,20,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+        .fx-pull.show { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+        html.fx-pull-open { overflow: hidden; }
+        .fx-pull-in { display: flex; align-items: center; gap: clamp(28px, 6vw, 90px); max-width: 980px; width: 100%; perspective: 1400px; }
+        .fx-pull-art { --s: min(40vh, 34vw, 360px); position: relative; flex: 0 0 auto; width: var(--s); height: var(--s); margin-right: calc(var(--s) * .32); transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.75,.2,1); }
+        .fx-pull-cover { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 40px 90px -20px rgba(0,0,0,.9), 0 0 80px -10px var(--c), 0 0 0 1px rgba(255,255,255,.1); }
+        .fx-pull-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fx-pull-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(255,255,255,.28), rgba(255,255,255,0) 36%, rgba(4,7,20,.3)); mix-blend-mode: soft-light; }
+        .fx-pull-disc { position: absolute; top: 4%; left: 4%; width: 92%; height: 92%; border-radius: 50%; transition: transform .7s cubic-bezier(.2,.7,.2,1) .15s; background: radial-gradient(circle, var(--c) 0 17%, #0a0a0a 17.5% 19%, transparent 19.5%), repeating-radial-gradient(circle, #171717 0 2px, #050505 2px 4px); box-shadow: 0 14px 40px rgba(0,0,0,.7); }
+        .fx-pull-disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, rgba(255,255,255,0) 0 8%, rgba(255,255,255,.22) 12%, rgba(255,255,255,0) 18% 55%, rgba(255,255,255,.15) 62%, rgba(255,255,255,0) 68%); animation: fxSpin 3.2s linear infinite; }
+        .fx-pull.spun .fx-pull-disc { transform: translateX(42%); }
+        .fx-pull-text { min-width: 0; opacity: 0; transform: translateX(18px); transition: opacity .35s ease .25s, transform .45s cubic-bezier(.2,.7,.2,1) .25s; }
+        .fx-pull.show .fx-pull-text { opacity: 1; transform: none; }
+        .fx-pull-sub { margin: 0 0 8px; font-family: var(--f-serif); font-style: italic; font-size: 15px; color: var(--gold-hi); }
+        .fx-pull-text h3 { margin: 0 0 14px; font-family: var(--f-serif); font-weight: 400; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.04; letter-spacing: -.03em; color: #f5f1e4; }
+        .fx-pull-desc { margin: 0 0 26px; max-width: 42ch; font-size: 16px; line-height: 1.65; color: rgba(245,241,228,.8); }
+        .fx-pull-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .fx-pull-go { padding: 12px 24px; border-radius: 999px; border: 0; background: linear-gradient(180deg, #f3dca2, #dcb96c); color: #141a3a; font-weight: 700; font-size: 15px; cursor: pointer; }
+        .fx-pull-back { padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(245,241,228,.3); background: none; color: #f5f1e4; font-size: 15px; cursor: pointer; }
+        .fx-pull-go:focus-visible, .fx-pull-back:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        @media (max-width: 760px) { .fx-pull-in { flex-direction: column; align-items: flex-start; gap: 26px; } .fx-pull-art { --s: min(52vw, 240px); } }
+        @media (prefers-reduced-motion: reduce) { .fx-pull-art, .fx-pull-disc, .fx-pull-text, .fx-rec-in { transition: none; } .fx-pull-disc::after { animation: none; } }
+
+        /* ---------- guide (small digital human with a question bubble) ---------- */
+        .fx-dh { width: 76px !important; right: 14px !important; bottom: 76px !important; transform: none !important; align-items: flex-end; }
+        .fx-dh model-viewer { width: 76px !important; height: 96px !important; cursor: pointer; }
+        .fx-dh::before { left: 8%; right: 8%; bottom: 2px; height: 14px; }
+        .fx-dh-q { position: absolute; right: 50px; top: -16px; width: 30px; height: 30px; border-radius: 50% 50% 50% 6px; border: 0; background: linear-gradient(180deg, #f3dca2, #dcb96c); color: #141a3a; font-family: var(--f-serif); font-weight: 700; font-size: 17px; line-height: 30px; text-align: center; cursor: pointer; pointer-events: auto; box-shadow: 0 8px 22px -6px rgba(220,185,108,.8); animation: fxBob 2.6s ease-in-out infinite; }
+        .fx-dh-q:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        .fx-dh.open .fx-dh-q { animation: none; }
+        @keyframes fxBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @media (prefers-reduced-motion: reduce) { .fx-dh-q { animation: none; } }
+        .fx-dh-card { width: 290px; bottom: calc(100% + 26px); max-height: min(70vh, 560px); overflow-y: auto; }
+        .fx-dh-card .who { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+        .fx-dh-card .who img { width: 56px; height: 56px; aspect-ratio: 1; border-radius: 50%; flex: 0 0 auto; object-position: 50% 20%; }
+        .fx-dh-card h4 { margin: 0; }
+        .fx-dh-card .who small { display: block; font-size: 11.5px; color: rgba(245,241,228,.6); }
+        .fx-dh-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 12px 0; }
+        .fx-dh-nav button { padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(160,185,255,.2); background: rgba(160,185,255,.06); color: #f5f1e4; font-size: 12.5px; text-align: left; cursor: pointer; }
+        .fx-dh-nav button:hover, .fx-dh-nav button:focus-visible { border-color: var(--gold); background: rgba(220,185,108,.12); outline: none; }
+        .fx-dh-card .tip { font-size: 11.5px; color: rgba(245,241,228,.6); }
+        @media (max-width: 760px) { .fx-dh { width: 60px !important; right: 6px !important; bottom: 72px !important; } .fx-dh model-viewer { width: 60px !important; height: 76px !important; } .fx-dh-q { right: 38px; } .fx-dh-card { width: min(290px, 86vw); } }
+
+        /* ---------- starlight on the inner pages ---------- */
+        body[class*="theme-"] #fx-stars { opacity: .9; }
+        body[class*="theme-"] .fx-sky i { opacity: .5; }
+        .fx-sky::before { content: ''; position: absolute; inset: 0; background: radial-gradient(50% 44% at 82% 14%, var(--accent-glow), transparent 70%), radial-gradient(40% 36% at 6% 78%, var(--accent-dim), transparent 72%); opacity: 0; transition: opacity .8s ease; }
+        body[class*="theme-"] .fx-sky::before { opacity: 1; }
+        [class*="page-gradient-"] { position: relative; overflow: hidden; }
+        .fx-sky::after { content: ''; position: absolute; right: 6%; top: 90px; width: 520px; height: 520px; pointer-events: none; z-index: 0;
+            background:
+              radial-gradient(closest-side, rgba(255,255,255,.5), rgba(255,255,255,0) 5%),
+              linear-gradient(90deg, transparent 4%, var(--accent-bright) 50%, transparent 96%) 50% 50% / 100% 1.5px no-repeat,
+              linear-gradient(0deg, transparent 18%, var(--accent-bright) 50%, transparent 82%) 50% 50% / 1.5px 100% no-repeat,
+              radial-gradient(closest-side, var(--accent-glow), transparent 72%);
+            -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 100%); mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+            opacity: 0; transition: opacity .8s ease; animation: fxFlare 7s ease-in-out infinite; }
+        @keyframes fxFlare { 0%,100% { transform: scale(.94) rotate(0deg); } 50% { transform: scale(1.05) rotate(4deg); } }
+        body[class*="theme-"] .fx-sky::after { opacity: .8; }
+        [class*="page-gradient-"] .hero-title-serif { text-shadow: 0 0 46px var(--accent-glow), 0 2px 30px rgba(4,7,20,.6); }
+        .page-cover-img { animation: fxFloat 7s ease-in-out infinite; }
+        @keyframes fxFloat { 0%,100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-8px) rotate(.6deg); } }
+        .section-block { position: relative; overflow: hidden; transform-style: preserve-3d; }
+        .section-block::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--accent-glow), transparent 62%); opacity: 0; transition: opacity .4s ease; z-index: 0; }
+        .section-block:hover::before { opacity: .55; }
+        .section-block::after { content: ''; position: absolute; left: 6%; right: 6%; top: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--accent-bright), transparent); opacity: .7; }
+        .section-block > * { position: relative; z-index: 1; }
+        .fx-reveal { opacity: 0; transform: perspective(1200px) translateY(34px) rotateX(7deg); transform-origin: 50% 0; }
+        .fx-reveal.fx-in { opacity: 1; transform: none; transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+        @media (prefers-reduced-motion: reduce) { .fx-sky::after, .page-cover-img { animation: none; } .fx-reveal { opacity: 1; transform: none; } }
+
+        /* ---------- motion portfolio: the sky stays still, the content moves ---------- */
+        [class*="page-gradient-"] { background: none !important; border-bottom: 1px solid var(--accent-glow); }
+        .fx-par { will-change: transform, opacity; }
+        .fx-st { opacity: 0; transform: translateY(26px); }
+        .fx-in .fx-st, .fx-st.fx-in { opacity: 1; transform: none; transition: opacity .6s ease calc(var(--k, 0) * 70ms), transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--k, 0) * 70ms); }
+        .fx-rec.fx-st { transform: translateX(90px) translateY(20px); }
+        .fx-rec.fx-st.fx-in { transform: none; transition: opacity .6s ease calc(var(--k, 0) * 90ms), transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--k, 0) * 90ms); }
+        .fx-hero-in > * { opacity: 0; transform: translateY(30px); animation: fxHeroIn .9s cubic-bezier(.2,.7,.2,1) both; }
+        .fx-hero-in > *:nth-child(1) { animation-delay: .05s; } .fx-hero-in > *:nth-child(2) { animation-delay: .15s; } .fx-hero-in > *:nth-child(3) { animation-delay: .25s; } .fx-hero-in > *:nth-child(4) { animation-delay: .35s; } .fx-hero-in > *:nth-child(5) { animation-delay: .45s; } .fx-hero-in > *:nth-child(6) { animation-delay: .55s; }
+        @keyframes fxHeroIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .fx-st, .fx-rec.fx-st, .fx-hero-in > * { opacity: 1 !important; transform: none !important; animation: none !important; } }
   </style>
  </head>
  <body class="antialiased bg-black text-white">
@@ -6513,7 +6620,7 @@
   })();
   </script>
   <!-- ============================================
-         3D LAYER — rotating display cabinet + now-playing deck
+         3D LAYER — record rack + now-playing deck
          ============================================ -->
   <script>
   (function () {
@@ -6521,111 +6628,84 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
-    /* ================= rotating display cabinet ================= */
-    (function cabinet() {
+    /* ================= record rack: pull a record out, read what it is, then enter ================= */
+    (function rack() {
       var shelf = document.getElementById('album-shelf');
-      if (!shelf || !('transformStyle' in document.documentElement.style)) return;
+      if (!shelf) return;
       var src = Array.prototype.slice.call(shelf.querySelectorAll('.album-shelf-item'));
-      if (src.length < 3) return;
-      var n = src.length, step = 360 / n;
-      var cab = el('div', 'fx-cab'); cab.tabIndex = 0;
-      cab.setAttribute('role', 'region'); cab.setAttribute('aria-label', "Jim's Library, rotating shelf");
-      var stage = el('div', 'fx-cab-stage'), ring = el('div', 'fx-cab-ring');
+      if (!src.length) return;
+      var ABOUT = {
+        'Research & Project': 'Journal articles, book chapters, conference papers and funded projects. Start here for Jim’s academic work.',
+        'Industry Exp.': 'Ten years in music platforms, television, artist management and live events, before and alongside the academic work.',
+        'Live Session': 'Courses Jim has taught, guest lectures he has given, and photos from the classroom.',
+        'Reviews / Articles': 'Performing arts criticism and commentary Jim has published.',
+        'Life Productions': 'A cappella arrangements, music videos and other things Jim made himself. You can play them here.',
+        'Research Lab': 'Interactive music tools and data visualisations built from the research. Open them and try.'
+      };
+      var wrap = el('div', 'fx-rack'); wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Record rack');
+      var row = el('div', 'fx-rack-row');
       var items = src.map(function (s, i) {
         var img = s.querySelector('img'), h = s.querySelector('h3'), p = s.querySelector('p'), bar = s.querySelector('.shelf-color-bar');
         var color = (bar && bar.style.background) || '#3b82f6';
         var title = (h ? h.textContent : '').replace(/[《》]/g, '').trim(), desc = p ? p.textContent.trim() : '';
-        var b = el('button', 'fx-cab-item'); b.type = 'button';
-        b.style.setProperty('--ia', (i * step) + 'deg'); b.style.setProperty('--c', color);
-        b.setAttribute('aria-label', title + '. ' + desc);
-        var im = img ? img.getAttribute('src') : '';
-        b.innerHTML = '<div class="fx-case"><div class="fx-case-disc"></div><div class="fx-case-back"><i></i><b></b></div>' +
-          '<span class="fx-case-spine"></span><span class="fx-case-spine r"></span>' +
-          '<div class="fx-case-front"><img alt="" draggable="false"></div></div>' +
-          '<div class="fx-case-reflect"><img alt="" draggable="false"></div>';
-        b.querySelector('.fx-case-back b').textContent = title;
-        b.querySelectorAll('img').forEach(function (x) { x.src = im; });
-        ring.appendChild(b);
-        return { b: b, s: s, title: title, desc: desc, color: color };
+        var b = el('button', 'fx-rec'); b.type = 'button'; b.style.setProperty('--c', color); b.style.setProperty('--i', i);
+        b.setAttribute('aria-label', title + '. ' + desc); b.setAttribute('aria-haspopup', 'dialog');
+        b.innerHTML = '<span class="fx-rec-in"><span class="fx-rec-disc"></span><span class="fx-rec-spine"></span><span class="fx-rec-face"><img alt="" draggable="false"></span></span><span class="fx-rec-name"></span>';
+        b.querySelector('img').src = img ? img.getAttribute('src') : '';
+        b.querySelector('.fx-rec-name').textContent = title;
+        row.appendChild(b);
+        return { b: b, s: s, title: title, desc: desc, color: color, img: img ? img.getAttribute('src') : '' };
       });
-      stage.appendChild(ring);
-      var plank = el('div', 'fx-cab-plank');
-      var prev = el('button', 'fx-cab-nav p', '&#8249;'), next = el('button', 'fx-cab-nav n', '&#8250;');
-      prev.type = next.type = 'button'; prev.setAttribute('aria-label', 'Previous album'); next.setAttribute('aria-label', 'Next album');
-      var cap = el('div', 'fx-cab-caption', '<div><h3></h3><p></p></div><button type="button" class="fx-cab-open">Open</button>');
-      cap.setAttribute('aria-live', 'polite');
-      cab.appendChild(stage); cab.appendChild(plank); cab.appendChild(prev); cab.appendChild(next); cab.appendChild(cap);
-      shelf.parentNode.insertBefore(cab, shelf);
+      wrap.appendChild(row); wrap.appendChild(el('div', 'fx-rack-plank'));
+      shelf.parentNode.insertBefore(wrap, shelf);
       var main = shelf.closest('main') || document.body; main.classList.add('fx-cab-on');
-      var hint = main.querySelector('p.mono'); if (hint) { hint.textContent = 'Drag the rack, or use the arrows. The record in front slides out of its sleeve.'; }
+      var hint = main.querySelector('p.mono'); if (hint) hint.textContent = 'Flip through the rack and pull a record out to see what is inside.';
 
-      var angle = 0, target = 0, vel = 0, auto = !reduce, drag = null, front = -1, moved = 0, idle = 0, raf = 0, vis = true;
-      function frontIndex(a) { return ((Math.round(-a / step) % n) + n) % n; }
-      function paint() {
-        ring.style.setProperty('--a', angle.toFixed(2) + 'deg');
-        for (var i = 0; i < n; i++) {
-          var rel = (i * step + angle) * Math.PI / 180, c = Math.cos(rel);
-          items[i].b.style.setProperty('--b', (0.34 + 0.66 * Math.max(0, c) * Math.max(0, c)).toFixed(3));
-          items[i].b.style.zIndex = String(Math.round(c * 100) + 100);
-        }
-        var f = frontIndex(angle);
-        if (f !== front) {
-          if (front >= 0) items[front].b.classList.remove('is-front');
-          front = f; items[f].b.classList.add('is-front');
-          cap.querySelector('h3').textContent = items[f].title; cap.querySelector('p').textContent = items[f].desc;
-          cap.querySelector('.fx-cab-open').style.setProperty('--cc', items[f].color);
-          cap.querySelector('.fx-cab-open').textContent = 'Open ' + items[f].title;
-        }
-      }
-      function tick(t) {
-        raf = 0;
-        if (!vis || document.hidden) return;
-        if (drag) { /* angle set by pointer */ }
-        else if (auto && idle <= 0) { angle -= 0.09; target = angle; }
-        else {
-          if (idle > 0) idle--;
-          var d = target - angle; angle += d * 0.12;
-          if (Math.abs(d) < 0.02) angle = target;
-        }
-        paint();
-        if (drag || auto || Math.abs(target - angle) > 0.01 || idle > 0) raf = requestAnimationFrame(tick);
-      }
-      function wake() { if (!raf) raf = requestAnimationFrame(tick); }
-      function snapTo(i) { var cur = -angle / step, k = Math.round(cur + ((((i - cur) % n) + n + n / 2) % n) - n / 2); target = -k * step; idle = 420; wake(); }
-      function nudge(dir) { target = -(Math.round(-target / step) + dir) * step; idle = 420; wake(); }
-      function open(i) { items[i].s.click(); }
+      /* drag to flip through (mouse); touch scrolls natively */
+      var drag = null, moved = 0;
+      row.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, s: row.scrollLeft }; moved = 0; });
+      window.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) { row.classList.add('is-drag'); row.scrollLeft = drag.s - dx; } });
+      window.addEventListener('pointerup', function () { if (drag) { drag = null; setTimeout(function () { row.classList.remove('is-drag'); }, 0); } });
 
-      stage.addEventListener('pointerdown', function (e) {
-        drag = { x: e.clientX, a: angle, id: e.pointerId }; moved = 0; stage.classList.add('is-drag');
-        try { stage.setPointerCapture(e.pointerId); } catch (x) {}
-        wake();
-      });
-      stage.addEventListener('pointermove', function (e) {
-        if (!drag) return;
-        var dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx));
-        angle = drag.a + dx * 0.28; target = angle;
-      });
-      function end(e) {
-        if (!drag) return;
-        stage.classList.remove('is-drag'); var wasDrag = moved > 6; drag = null;
-        if (wasDrag) { target = -Math.round(-angle / step) * step; idle = 420; wake(); }
-        else {
-          var hit = document.elementFromPoint(e.clientX, e.clientY), b = hit && hit.closest ? hit.closest('.fx-cab-item') : null;
-          if (b) { var i = items.findIndex(function (x) { return x.b === b; }); if (i === front) open(i); else snapTo(i); }
+      /* pulled-out view */
+      var pull = el('div', 'fx-pull'); pull.setAttribute('role', 'dialog'); pull.setAttribute('aria-modal', 'true'); pull.setAttribute('aria-labelledby', 'fx-pull-title');
+      pull.innerHTML = '<div class="fx-pull-in"><div class="fx-pull-art"><span class="fx-pull-disc"></span><span class="fx-pull-cover"><img alt=""></span></div>' +
+        '<div class="fx-pull-text"><p class="fx-pull-sub"></p><h3 id="fx-pull-title"></h3><p class="fx-pull-desc"></p>' +
+        '<div class="fx-pull-btns"><button type="button" class="fx-pull-go"></button><button type="button" class="fx-pull-back">Put it back</button></div></div></div>';
+      document.body.appendChild(pull);
+      var art = pull.querySelector('.fx-pull-art'), cur = -1, lastFocus = null;
+      function openAt(i) {
+        var it = items[i]; cur = i; lastFocus = it.b;
+        pull.style.setProperty('--c', it.color);
+        pull.querySelector('img').src = it.img;
+        pull.querySelector('h3').textContent = it.title;
+        pull.querySelector('.fx-pull-sub').textContent = it.desc;
+        pull.querySelector('.fx-pull-desc').textContent = ABOUT[it.title] || it.desc;
+        pull.querySelector('.fx-pull-go').textContent = 'Enter ' + it.title;
+        it.b.classList.add('is-out');
+        pull.classList.add('show'); document.documentElement.classList.add('fx-pull-open');
+        if (!reduce) {
+          var from = it.b.querySelector('.fx-rec-face').getBoundingClientRect(), to = art.querySelector('.fx-pull-cover').getBoundingClientRect();
+          var sx = from.width / to.width, dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
+          art.style.transition = 'none'; art.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ') rotateY(34deg)';
+          void art.offsetWidth; art.style.transition = ''; art.style.transform = '';
         }
+        setTimeout(function () { pull.classList.add('spun'); pull.querySelector('.fx-pull-go').focus(); }, reduce ? 0 : 420);
       }
-      stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-      items.forEach(function (it, i) {
-        it.b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i === front) open(i); else snapTo(i); } });
-        it.b.addEventListener('focus', function () { snapTo(i); });
+      function close(go) {
+        if (cur < 0) return; var it = items[cur]; cur = -1;
+        pull.classList.remove('show', 'spun'); document.documentElement.classList.remove('fx-pull-open'); it.b.classList.remove('is-out');
+        if (go) it.s.click(); else if (lastFocus) lastFocus.focus();
+      }
+      items.forEach(function (it, i) { it.b.addEventListener('click', function () { if (row.classList.contains('is-drag')) return; openAt(i); }); });
+      pull.querySelector('.fx-pull-go').addEventListener('click', function () { close(true); });
+      pull.querySelector('.fx-pull-back').addEventListener('click', function () { close(false); });
+      pull.addEventListener('click', function (e) { if (e.target === pull) close(false); });
+      document.addEventListener('keydown', function (e) {
+        if (cur < 0) return;
+        if (e.key === 'Escape') { close(false); }
+        if (e.key === 'Tab') { var f = pull.querySelectorAll('button'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { z.focus(); e.preventDefault(); } else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); } }
       });
-      prev.addEventListener('click', function () { nudge(-1); }); next.addEventListener('click', function () { nudge(1); });
-      cap.querySelector('.fx-cab-open').addEventListener('click', function () { open(front); });
-      cab.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { nudge(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { nudge(1); e.preventDefault(); } });
-      cab.addEventListener('pointerenter', function () { idle = 1e9; }); cab.addEventListener('pointerleave', function () { idle = 240; wake(); });
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) wake(); }).observe(cab);
-      document.addEventListener('visibilitychange', wake);
-      paint(); wake();
     })();
 
     /* ================= now-playing deck ================= */
@@ -6723,7 +6803,7 @@
   })();
   </script>
   <!-- ============================================
-         3D LAYER — digital human (GLB model shown with model-viewer)
+         GUIDE — small digital human (Si Lü-Ji) with a question bubble
          ============================================ -->
   <script>
   (function () {
@@ -6736,18 +6816,25 @@
         var box = document.createElement('div'); box.className = 'fx-dh';
         var mv = document.createElement('model-viewer');
         mv.setAttribute('src', './media/digital-human.glb');
-        mv.setAttribute('alt', "3D model of Jim's digital human in a starry cape");
-        mv.setAttribute('camera-controls', ''); mv.setAttribute('disable-zoom', ''); mv.setAttribute('disable-pan', '');
-        mv.setAttribute('interaction-prompt', 'none'); mv.setAttribute('camera-orbit', '-22deg 80deg 125%');
-        mv.setAttribute('exposure', '1.25'); mv.setAttribute('shadow-intensity', '0'); mv.setAttribute('loading', 'eager'); mv.setAttribute('autoplay', '');
-        if (!reduce) { mv.setAttribute('auto-rotate', ''); mv.setAttribute('rotation-per-second', '26deg'); mv.setAttribute('auto-rotate-delay', '0'); }
-        var tag = document.createElement('button'); tag.type = 'button'; tag.className = 'fx-dh-tag'; tag.setAttribute('aria-expanded', 'false'); tag.innerHTML = '<b>司律極</b><span><i>Digital Human </i>數字人</span>';
+        mv.setAttribute('alt', 'Si Lü-Ji, a small 3D character in a starry cape. Open the guide.');
+        mv.setAttribute('interaction-prompt', 'none'); mv.setAttribute('camera-orbit', '-18deg 82deg 118%');
+        mv.setAttribute('exposure', '1.25'); mv.setAttribute('shadow-intensity', '0'); mv.setAttribute('loading', 'eager');
+        if (!reduce) mv.setAttribute('autoplay', '');
+        var q = document.createElement('button'); q.type = 'button'; q.className = 'fx-dh-q'; q.textContent = '?';
+        q.setAttribute('aria-label', 'Ask the guide'); q.setAttribute('aria-expanded', 'false');
         var card = document.createElement('div'); card.className = 'fx-dh-card';
-        card.innerHTML = '<img src="./media/digital-human-portrait.jpg" alt="Portrait of Si Lü-Ji, the digital human: navy cap, black and silver hair, one blue eye and one green" loading="lazy"><h4>司律極 · 數字人店長</h4><p>司律極是 Jim 的數字人，名字取「掌管音律」之意。他在這間星空唱片行看店、選片，也替 Jim 在數位世界登場。<br>Si Lü-Ji is Jim\u2019s digital human. His name means keeper of musical pitch; he minds this record store and picks the records.</p>';
-        box.appendChild(card); box.appendChild(mv); box.appendChild(tag); document.body.appendChild(box);
-        tag.addEventListener('click', function (e) { e.stopPropagation(); var o = box.classList.toggle('open'); tag.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-        document.addEventListener('click', function (e) { if (!box.contains(e.target)) { box.classList.remove('open'); tag.setAttribute('aria-expanded', 'false'); } });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { box.classList.remove('open'); tag.setAttribute('aria-expanded', 'false'); } });
+        var NAV = [['Who is Jim?', 'about'], ['His research', 'research'], ['His industry work', 'industry'], ['His teaching', 'livesession'], ['His writing', 'reviews'], ['Music and videos', 'production'], ['Tools to try', 'research-lab'], ['Get in touch', 'contact']];
+        card.innerHTML = '<div class="who"><img src="./media/digital-human-portrait.jpg" alt="" loading="lazy"><div><h4>司律極</h4><small>Digital Human 數字人</small></div></div>' +
+          '<p>Hi, I’m Si Lü-Ji, Jim’s digital human. I keep this record store. What are you looking for?</p>' +
+          '<div class="fx-dh-nav">' + NAV.map(function (n) { return '<button type="button" data-go="' + n[1] + '">' + n[0] + '</button>'; }).join('') + '</div>' +
+          '<p class="tip">Tip: click the photo in the top-left corner to switch between English and 中文.</p>';
+        box.appendChild(card); box.appendChild(q); box.appendChild(mv); document.body.appendChild(box);
+        function set(o) { box.classList.toggle('open', o); q.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { var f = card.querySelector('button'); if (f) f.focus(); } }
+        function toggle(e) { e.stopPropagation(); set(!box.classList.contains('open')); }
+        q.addEventListener('click', toggle); mv.addEventListener('click', toggle);
+        card.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go]'); if (b && typeof window.showPage === 'function') { set(false); window.showPage(b.getAttribute('data-go')); } });
+        document.addEventListener('click', function (e) { if (!box.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); q.focus(); } });
         mv.addEventListener('load', function () { document.documentElement.classList.add('fx-dh-on'); });
         mv.addEventListener('error', function () { box.remove(); });
       };
@@ -6783,23 +6870,24 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var n = Math.round(Math.min(420, W * H / 4200)); stars = [];
       for (var i = 0; i < n; i++) {
-        var z = Math.random(); var big = Math.random() < 0.045;
+        var z = Math.random(); var big = Math.random() < 0.07;
         stars.push({ x: Math.random() * W, y: Math.random() * H * 1.3, z: 0.25 + z * 0.75, r: big ? rnd(1.5, 2.3) : rnd(0.35, 1.15), big: big,
           gold: Math.random() < (big ? 0.75 : 0.22), ph: rnd(0, 6.283), sp: rnd(0.4, 1.6) });
       }
     }
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
-      var sc = window.pageYOffset || 0;
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
-        var y = s.y - sc * 0.12 * s.z + my * 14 * s.z; y = ((y % (H * 1.3)) + H * 1.3) % (H * 1.3) - H * 0.15;
+        var y = s.y + my * 14 * s.z; y = ((y % (H * 1.3)) + H * 1.3) % (H * 1.3) - H * 0.15;
         var x = s.x + mx * 22 * s.z;
         var tw = reduce ? 0.8 : 0.55 + 0.45 * Math.sin(t * s.sp + s.ph);
         var a = (0.35 + 0.65 * s.z) * tw;
         ctx.fillStyle = s.gold ? 'rgba(243,220,162,' + a + ')' : 'rgba(225,232,255,' + a + ')';
         if (s.big) {
           var L = s.r * 4.2 * (0.7 + 0.3 * tw);
+          var hg = ctx.createRadialGradient(x, y, 0, x, y, L * 2.6); hg.addColorStop(0, s.gold ? 'rgba(243,220,162,' + 0.34 * a + ')' : 'rgba(170,200,255,' + 0.34 * a + ')'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+          var keep = ctx.fillStyle; ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(x, y, L * 2.6, 0, 6.283); ctx.fill(); ctx.fillStyle = keep;
           ctx.beginPath(); ctx.moveTo(x, y - L); ctx.quadraticCurveTo(x, y, x + L, y); ctx.quadraticCurveTo(x, y, x, y + L);
           ctx.quadraticCurveTo(x, y, x - L, y); ctx.quadraticCurveTo(x, y, x, y - L); ctx.fill();
         } else { ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill(); }
@@ -6825,7 +6913,7 @@
     window.addEventListener('resize', function () { build(); if (reduce) draw(0); });
     window.addEventListener('pointermove', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; tx = e.clientX / W - 0.5; ty = e.clientY / H - 0.5; }, { passive: true });
     document.addEventListener('visibilitychange', wake);
-    if (reduce) { draw(0); window.addEventListener('scroll', function () { draw(0); }, { passive: true }); } else wake();
+    if (reduce) draw(0); else wake();
   })();
   </script>
   <!-- ============================================
@@ -6834,10 +6922,10 @@
   <script>
   (function () {
     'use strict';
-    var ZH = {"Explore Jim": "認識 Jim", "Research & Project": "研究與計畫", "Industry Exp.": "產業經歷", "Live Session": "教學現場", "Reviews / Articles": "評論與文章", "Life Productions": "音樂影像製作", "Research Lab": "研究實驗室", "Browse the racks": "逛逛唱片架", "Play the record": "播放唱片", "Drag the rack, or use the arrows. The record in front slides out of its sleeve.": "拖曳唱片架，或用左右箭頭。最前面那張唱片會從封套滑出來。", "《Research & Project》": "《研究與計畫》", "《Industry Exp.》": "《產業經歷》", "《Live Session》": "《教學現場》", "《Reviews / Articles》": "《評論與文章》", "《Life Productions》": "《音樂影像製作》", "《Research Lab》": "《研究實驗室》", "Open Research & Project": "打開《研究與計畫》", "Open Industry Exp.": "打開《產業經歷》", "Open Live Session": "打開《教學現場》", "Open Reviews / Articles": "打開《評論與文章》", "Open Life Productions": "打開《音樂影像製作》", "Open Research Lab": "打開《研究實驗室》", "Academic Publications & Research Initiatives": "學術發表與研究計畫", "Cross-Regional Professional Experience": "跨地域的產業實務經歷", "Teaching & Knowledge Transmission": "教學與知識傳遞", "Performing Arts Criticism & Cultural Commentary": "表演藝術評論與文化觀察", "Music & Video Production Portfolio": "音樂與影像製作作品", "Data Visualization & Analysis": "資料視覺化與分析", "★ Featured": "★ 精選", "⚡ Pro": "⚡ 實務", "♥ Live": "♥ 現場", "✎ Essay": "✎ 評論", "▶ Play": "▶ 播放", "▶ New": "▶ 新作", "Library": "回唱片行", "Profile": "個人簡介", "Playlist": "專輯", "Contact": "聯絡", "Music Communication Researcher & Industry Professional": "音樂傳播研究者與產業實務工作者", "I am a music communication scholar studying how digital platforms transform cultural production, with a particular focus on music industries. My research examines platform economies, media production networks, and the political economy of streaming media, with an emphasis on cross-regional dynamics in Greater China and East Asia.": "我是音樂傳播學者，研究數位平台如何改變文化生產，尤其關注音樂產業。研究涵蓋平台經濟、媒體生產網絡與串流媒體的政治經濟學，並著重大中華地區與東亞的跨地域動態。", "Before entering academia, I spent over a decade working in the music and creative industries across Taipei, Tokyo, Beijing, and Shanghai. My professional experience spans artist management, digital content production, and large-scale live event coordination. This practitioner background informs my research on platform-based cultural production and the transformation of creative labor.": "進入學界之前，我在台北、東京、北京與上海的音樂及創意產業工作超過十年，經歷涵蓋藝人經紀、數位內容製作與大型現場活動統籌。這段實務背景，成為我研究平台化文化生產與創意勞動轉型的基礎。", "My broader research interests include music communication, cultural industry studies, music art management, digital media platforms, and the impact of emerging technologies such as AI on creative production.": "我的研究興趣還包括音樂傳播、文化產業研究、音樂藝術管理、數位媒體平台，以及人工智慧等新興科技對創作生產的影響。", "Research Interests": "研究興趣", "Music Communication": "音樂傳播", "Cultural Industries": "文化產業", "Platform Studies": "平台研究", "Platform Economics": "平台經濟", "Digital Transformation": "數位轉型", "Copyright Governance": "著作權治理", "AI & Entertainment": "人工智慧與娛樂", "Music Art Management": "音樂藝術管理", "Creative Labor": "創意勞動", "Education": "學歷", "Selected Awards": "獲獎選錄", "20 awards received during doctoral studies (2022–Present)": "博士就讀期間獲獎 20 項（2022 年至今）", "Publications in music communication and platform economics": "音樂傳播與平台經濟領域的學術發表", "Journal Articles • Book Chapters • Research Projects": "期刊論文 • 專書章節 • 研究計畫", "Publications": "學術發表", "Journal Articles": "期刊論文", "Book Chapters": "專書章節", "Conference Presentations (30 Total)": "研討會發表（共 30 篇）", "International": "國際", "5 papers · English / Japanese": "5 篇 · 英文／日文", "Chinese": "華語", "25 papers · Mandarin": "25 篇 · 中文", "APA Citation:": "APA 引用格式：", "GB/T Citation:": "GB/T 引用格式：", "Research Projects": "研究計畫", "I. As Principal Investigator": "一、主持計畫", "Provincial": "省級", "2 Projects": "2 項", "Municipal": "市級", "1 Project": "1 項", "University": "校級", "10 Projects": "10 項", "II. As Co-Investigator / Team Member": "二、共同主持／參與計畫", "National": "國家級", "5 Projects": "5 項", "10+ years across music platforms, artist management, and live production": "十年以上的音樂平台、藝人經紀與現場製作經歷", "Taipei • Tokyo • Beijing • Shanghai": "台北 • 東京 • 北京 • 上海", "Professional Experience": "專業經歷", "Music Platform Editorial": "音樂平台編輯", "2015 – Present • Chinese Music Platform": "2015 年至今 • 華語音樂平台", "Led Greater China editorial strategy. Authored 2,000+ curated pieces for artist profiles and global playlists.": "主導大中華區編輯策略，為藝人介紹與全球歌單撰寫超過 2,000 篇企劃內容。", "TV Production": "電視製作", "2015 – Present • Music & Artist Coordination": "2015 年至今 • 音樂與藝人統籌", "Music and artist coordination for special television programs and broadcast events.": "為電視特別節目與轉播活動擔任音樂及藝人統籌。", "Hong Kong 25th Anniversary": "香港回歸 25 週年", "Music Coordination": "音樂統籌", "Artist Coordination": "藝人統籌", "Artist Management": "藝人經紀", "2015 – Present • Greater China Region": "2015 年至今 • 大中華地區", "Managed artist careers and brand development for entertainers across Greater China region.": "為大中華地區的藝人規劃演藝事業與品牌發展。", "Live Event Production": "現場活動製作", "2015 – Present • 27 Events • 500,000+ Attendance": "2015 年至今 • 27 場活動 • 累計 50 萬以上人次", "Coordinated large-scale live events with cumulative attendance across Asia.": "統籌亞洲各地的大型現場活動。", "Teaching Assistant & Guest Lectures": "教學助理與客座講座", "Fudan University • Knowledge Transmission": "復旦大學 • 知識傳遞", "Teaching Assistant Courses": "教學助理課程", "8 Courses · Fudan University · 2022–2026 · Swipe →": "8 門課 · 復旦大學 · 2022–2026 · 左右滑動 →", "Fall ↑ · Spring ↓ · Newest → Oldest": "秋季 ↑ · 春季 ↓ · 由新到舊", "Guest Lectures": "客座講座", "Guest speaker at universities across Mainland China and Taiwan; also served as a member of the Fudan University Lecturer Team, delivering public lectures at Shanghai community organizations.": "曾受邀至兩岸多所大學演講，並擔任復旦大學講師團成員，在上海各社區單位進行公眾講座。", "Invited Institutions · Swipe →": "邀請單位 · 左右滑動 →", "Fudan University": "復旦大學", "Central Conservatory of Music": "中央音樂學院", "Shanghai Conservatory of Music": "上海音樂學院", "Shih Hsin University": "世新大學", "Fu Jen Catholic University": "輔仁大學", "China University of Technology": "中國科技大學", "Fo Guang University": "佛光大學", "Lecture Topics · Swipe →": "講題 · 左右滑動 →", "Construction of Popular Music Industry Value Chain": "流行音樂產業價值鏈的建構", "Film Scoring from Multiple Perspectives": "多重視角下的影視配樂", "AI Large Model Music Co-creation": "AI 大模型音樂共創", "Digital Media Technology & Music Creation": "數位媒體科技與音樂創作", "The Future of Music Industry Platformization": "音樂產業平台化的未來", "Forward-looking Analysis of Popular Music Industry": "流行音樂產業前瞻分析", "Music Communication in Mainland China": "中國大陸的音樂傳播", "Chinese Popular Music Through Media": "從媒介看華語流行音樂", "Short Video Editing & Music Scoring": "短影音剪輯與配樂", "Teaching & Speaking": "教學與演講", "Photos from classrooms and conferences · Swipe → · Click to enlarge": "課堂與研討會現場照片 · 左右滑動 → · 點擊放大", "Performing arts criticism and music commentary": "表演藝術評論與音樂觀察", "11 articles • NCAF Performing Arts Review Platform & More": "11 篇文章 • 國藝會表演藝術評論台等", "Arts Criticism": "藝術評論", "9 articles": "9 篇", "News & Commentary": "新聞與評論", "2 articles": "2 篇", "Music arrangement, videos & post-production": "編曲、影像與後期製作", "8 projects • A Cappella • MV Production": "8 件作品 • 阿卡貝拉 • MV 製作", "Music Production": "音樂製作", "A Cappella Arrangement": "阿卡貝拉編曲", "Video Production": "影像製作", "6 projects • Filming & Editing": "6 件作品 • 拍攝與剪輯", "▶ Play in Footer": "▶ 在下方播放器播放", "Swipe to browse →": "左右滑動瀏覽 →", "Music Tools · Data Visualization · Mysterious Conversation": "音樂工具 · 資料視覺化 · 神祕對話", "Chord · Voice Leading · Form · Notation · Conversation": "和弦 · 聲部進行 · 曲式 · 記譜 · 對話", "A mysterious man living inside a WeChat channel. Scan the QR code, follow him, and you may strike up a conversation — about anything, or nothing at all.": "一位住在微信公眾號裡的神祕男子。掃描 QR code 關注他，也許就能聊上幾句；聊什麼都行，什麼都不聊也行。", "SCAN ME": "掃我", "Featured · A Mysterious Man": "精選 · 神祕男子", "A mysterious man, waiting to talk.": "一位神祕男子，等你開口。", "A quiet figure who lives inside a WeChat channel. Scan the QR code, follow him, and start a conversation whenever you wish. He is always there, waiting in the dark.": "一個安靜的身影，住在微信公眾號裡。掃描 QR code 關注他，想聊的時候隨時開口。他一直都在，在暗處等著。", "Mysterious": "神祕", "Conversation": "對話", "WeChat MP": "微信公眾號", "An interactive visualization of chord progression patterns across 20 years of KKBOX Mandarin pop charts — mapping the dominance of 4536 and other harmonic structures from 2005 to 2025.": "以互動視覺化呈現 KKBOX 華語流行榜二十年來的和弦進行樣態，描繪 2005 到 2025 年間 4536 等和聲結構的主導地位。", "Chord Analysis": "和弦分析", "Data Viz": "資料視覺化", "An interactive harmony learning tool — visualize and hear how three independent voices combine into a single chord, exploring voice-leading and harmonic progressions through real-time playback.": "互動式和聲學習工具：看見也聽見三個獨立聲部如何合成一個和弦，透過即時播放探索聲部進行與和聲進行。", "Three voices, one chord.": "三個聲部，一個和弦。", "Harmony": "和聲", "Voice Leading": "聲部進行", "Interactive": "互動", "Music Edu": "音樂教育", "A musical form analysis tool — visualize fugue, sonata, and other classical structures section by section, mapping themes, expositions, and developments across time.": "曲式分析工具：逐段視覺化賦格、奏鳴曲等古典曲式，標示主題、呈示與發展在時間上的分布。", "Form, framed.": "把曲式框出來。", "Musical Form": "曲式", "Fugue": "賦格", "Analysis": "分析", "Classical": "古典", "Sing it. See it.": "唱出來，就看得見。", "Realtime": "即時", "Transcription": "採譜", "Songwriting": "詞曲創作", "Get in touch for collaborations and opportunities": "歡迎來信洽談合作", "Fudan University • Shanghai": "復旦大學 • 上海", "Sichuan Conservatory of Music • Chengdu": "四川音樂學院 • 成都", "Email": "電子郵件", "Institution": "任職單位", "School of Media, Sichuan Conservatory of Music": "四川音樂學院傳媒學院", "Status": "現職", "Lecturer / Music Producer": "講師／音樂製作人", "Social Media": "社群媒體", "Academic": "學術", "Languages": "語言", "Mandarin": "中文", "English": "英文", "Japanese": "日文", "Hokkien": "台語", "PhD": "博士"};
+    var ZH = {"Explore Jim": "認識 Jim", "Research & Project": "研究與計畫", "Industry Exp.": "產業經歷", "Live Session": "教學現場", "Reviews / Articles": "評論與文章", "Life Productions": "音樂影像製作", "Research Lab": "研究實驗室", "Browse the racks": "逛逛唱片架", "Play the record": "播放唱片", "《Research & Project》": "《研究與計畫》", "《Industry Exp.》": "《產業經歷》", "《Live Session》": "《教學現場》", "《Reviews / Articles》": "《評論與文章》", "《Life Productions》": "《音樂影像製作》", "《Research Lab》": "《研究實驗室》", "Academic Publications & Research Initiatives": "學術發表與研究計畫", "Cross-Regional Professional Experience": "跨地域的產業實務經歷", "Teaching & Knowledge Transmission": "教學與知識傳遞", "Performing Arts Criticism & Cultural Commentary": "表演藝術評論與文化觀察", "Music & Video Production Portfolio": "音樂與影像製作作品", "Data Visualization & Analysis": "資料視覺化與分析", "★ Featured": "★ 精選", "⚡ Pro": "⚡ 實務", "♥ Live": "♥ 現場", "✎ Essay": "✎ 評論", "▶ Play": "▶ 播放", "▶ New": "▶ 新作", "Library": "回唱片行", "Profile": "個人簡介", "Playlist": "專輯", "Contact": "聯絡", "Music Communication Researcher & Industry Professional": "音樂傳播研究者與產業實務工作者", "I am a music communication scholar studying how digital platforms transform cultural production, with a particular focus on music industries. My research examines platform economies, media production networks, and the political economy of streaming media, with an emphasis on cross-regional dynamics in Greater China and East Asia.": "我是音樂傳播學者，研究數位平台如何改變文化生產，尤其關注音樂產業。研究涵蓋平台經濟、媒體生產網絡與串流媒體的政治經濟學，並著重大中華地區與東亞的跨地域動態。", "Before entering academia, I spent over a decade working in the music and creative industries across Taipei, Tokyo, Beijing, and Shanghai. My professional experience spans artist management, digital content production, and large-scale live event coordination. This practitioner background informs my research on platform-based cultural production and the transformation of creative labor.": "進入學界之前，我在台北、東京、北京與上海的音樂及創意產業工作超過十年，經歷涵蓋藝人經紀、數位內容製作與大型現場活動統籌。這段實務背景，成為我研究平台化文化生產與創意勞動轉型的基礎。", "My broader research interests include music communication, cultural industry studies, music art management, digital media platforms, and the impact of emerging technologies such as AI on creative production.": "我的研究興趣還包括音樂傳播、文化產業研究、音樂藝術管理、數位媒體平台，以及人工智慧等新興科技對創作生產的影響。", "Research Interests": "研究興趣", "Music Communication": "音樂傳播", "Cultural Industries": "文化產業", "Platform Studies": "平台研究", "Platform Economics": "平台經濟", "Digital Transformation": "數位轉型", "Copyright Governance": "著作權治理", "AI & Entertainment": "人工智慧與娛樂", "Music Art Management": "音樂藝術管理", "Creative Labor": "創意勞動", "Education": "學歷", "Selected Awards": "獲獎選錄", "20 awards received during doctoral studies (2022–Present)": "博士就讀期間獲獎 20 項（2022 年至今）", "Publications in music communication and platform economics": "音樂傳播與平台經濟領域的學術發表", "Journal Articles • Book Chapters • Research Projects": "期刊論文 • 專書章節 • 研究計畫", "Publications": "學術發表", "Journal Articles": "期刊論文", "Book Chapters": "專書章節", "Conference Presentations (30 Total)": "研討會發表（共 30 篇）", "International": "國際", "5 papers · English / Japanese": "5 篇 · 英文／日文", "Chinese": "華語", "25 papers · Mandarin": "25 篇 · 中文", "APA Citation:": "APA 引用格式：", "GB/T Citation:": "GB/T 引用格式：", "Research Projects": "研究計畫", "I. As Principal Investigator": "一、主持計畫", "Provincial": "省級", "2 Projects": "2 項", "Municipal": "市級", "1 Project": "1 項", "University": "校級", "10 Projects": "10 項", "II. As Co-Investigator / Team Member": "二、共同主持／參與計畫", "National": "國家級", "5 Projects": "5 項", "10+ years across music platforms, artist management, and live production": "十年以上的音樂平台、藝人經紀與現場製作經歷", "Taipei • Tokyo • Beijing • Shanghai": "台北 • 東京 • 北京 • 上海", "Professional Experience": "專業經歷", "Music Platform Editorial": "音樂平台編輯", "2015 – Present • Chinese Music Platform": "2015 年至今 • 華語音樂平台", "Led Greater China editorial strategy. Authored 2,000+ curated pieces for artist profiles and global playlists.": "主導大中華區編輯策略，為藝人介紹與全球歌單撰寫超過 2,000 篇企劃內容。", "TV Production": "電視製作", "2015 – Present • Music & Artist Coordination": "2015 年至今 • 音樂與藝人統籌", "Music and artist coordination for special television programs and broadcast events.": "為電視特別節目與轉播活動擔任音樂及藝人統籌。", "Hong Kong 25th Anniversary": "香港回歸 25 週年", "Music Coordination": "音樂統籌", "Artist Coordination": "藝人統籌", "Artist Management": "藝人經紀", "2015 – Present • Greater China Region": "2015 年至今 • 大中華地區", "Managed artist careers and brand development for entertainers across Greater China region.": "為大中華地區的藝人規劃演藝事業與品牌發展。", "Live Event Production": "現場活動製作", "2015 – Present • 27 Events • 500,000+ Attendance": "2015 年至今 • 27 場活動 • 累計 50 萬以上人次", "Coordinated large-scale live events with cumulative attendance across Asia.": "統籌亞洲各地的大型現場活動。", "Teaching Assistant & Guest Lectures": "教學助理與客座講座", "Fudan University • Knowledge Transmission": "復旦大學 • 知識傳遞", "Teaching Assistant Courses": "教學助理課程", "8 Courses · Fudan University · 2022–2026 · Swipe →": "8 門課 · 復旦大學 · 2022–2026 · 左右滑動 →", "Fall ↑ · Spring ↓ · Newest → Oldest": "秋季 ↑ · 春季 ↓ · 由新到舊", "Guest Lectures": "客座講座", "Guest speaker at universities across Mainland China and Taiwan; also served as a member of the Fudan University Lecturer Team, delivering public lectures at Shanghai community organizations.": "曾受邀至兩岸多所大學演講，並擔任復旦大學講師團成員，在上海各社區單位進行公眾講座。", "Invited Institutions · Swipe →": "邀請單位 · 左右滑動 →", "Fudan University": "復旦大學", "Central Conservatory of Music": "中央音樂學院", "Shanghai Conservatory of Music": "上海音樂學院", "Shih Hsin University": "世新大學", "Fu Jen Catholic University": "輔仁大學", "China University of Technology": "中國科技大學", "Fo Guang University": "佛光大學", "Lecture Topics · Swipe →": "講題 · 左右滑動 →", "Construction of Popular Music Industry Value Chain": "流行音樂產業價值鏈的建構", "Film Scoring from Multiple Perspectives": "多重視角下的影視配樂", "AI Large Model Music Co-creation": "AI 大模型音樂共創", "Digital Media Technology & Music Creation": "數位媒體科技與音樂創作", "The Future of Music Industry Platformization": "音樂產業平台化的未來", "Forward-looking Analysis of Popular Music Industry": "流行音樂產業前瞻分析", "Music Communication in Mainland China": "中國大陸的音樂傳播", "Chinese Popular Music Through Media": "從媒介看華語流行音樂", "Short Video Editing & Music Scoring": "短影音剪輯與配樂", "Teaching & Speaking": "教學與演講", "Photos from classrooms and conferences · Swipe → · Click to enlarge": "課堂與研討會現場照片 · 左右滑動 → · 點擊放大", "Performing arts criticism and music commentary": "表演藝術評論與音樂觀察", "11 articles • NCAF Performing Arts Review Platform & More": "11 篇文章 • 國藝會表演藝術評論台等", "Arts Criticism": "藝術評論", "9 articles": "9 篇", "News & Commentary": "新聞與評論", "2 articles": "2 篇", "Music arrangement, videos & post-production": "編曲、影像與後期製作", "8 projects • A Cappella • MV Production": "8 件作品 • 阿卡貝拉 • MV 製作", "Music Production": "音樂製作", "A Cappella Arrangement": "阿卡貝拉編曲", "Video Production": "影像製作", "6 projects • Filming & Editing": "6 件作品 • 拍攝與剪輯", "▶ Play in Footer": "▶ 在下方播放器播放", "Swipe to browse →": "左右滑動瀏覽 →", "Music Tools · Data Visualization · Mysterious Conversation": "音樂工具 · 資料視覺化 · 神祕對話", "Chord · Voice Leading · Form · Notation · Conversation": "和弦 · 聲部進行 · 曲式 · 記譜 · 對話", "A mysterious man living inside a WeChat channel. Scan the QR code, follow him, and you may strike up a conversation — about anything, or nothing at all.": "一位住在微信公眾號裡的神祕男子。掃描 QR code 關注他，也許就能聊上幾句；聊什麼都行，什麼都不聊也行。", "SCAN ME": "掃我", "Featured · A Mysterious Man": "精選 · 神祕男子", "A mysterious man, waiting to talk.": "一位神祕男子，等你開口。", "A quiet figure who lives inside a WeChat channel. Scan the QR code, follow him, and start a conversation whenever you wish. He is always there, waiting in the dark.": "一個安靜的身影，住在微信公眾號裡。掃描 QR code 關注他，想聊的時候隨時開口。他一直都在，在暗處等著。", "Mysterious": "神祕", "Conversation": "對話", "WeChat MP": "微信公眾號", "An interactive visualization of chord progression patterns across 20 years of KKBOX Mandarin pop charts — mapping the dominance of 4536 and other harmonic structures from 2005 to 2025.": "以互動視覺化呈現 KKBOX 華語流行榜二十年來的和弦進行樣態，描繪 2005 到 2025 年間 4536 等和聲結構的主導地位。", "Chord Analysis": "和弦分析", "Data Viz": "資料視覺化", "An interactive harmony learning tool — visualize and hear how three independent voices combine into a single chord, exploring voice-leading and harmonic progressions through real-time playback.": "互動式和聲學習工具：看見也聽見三個獨立聲部如何合成一個和弦，透過即時播放探索聲部進行與和聲進行。", "Three voices, one chord.": "三個聲部，一個和弦。", "Harmony": "和聲", "Voice Leading": "聲部進行", "Interactive": "互動", "Music Edu": "音樂教育", "A musical form analysis tool — visualize fugue, sonata, and other classical structures section by section, mapping themes, expositions, and developments across time.": "曲式分析工具：逐段視覺化賦格、奏鳴曲等古典曲式，標示主題、呈示與發展在時間上的分布。", "Form, framed.": "把曲式框出來。", "Musical Form": "曲式", "Fugue": "賦格", "Analysis": "分析", "Classical": "古典", "Sing it. See it.": "唱出來，就看得見。", "Realtime": "即時", "Transcription": "採譜", "Songwriting": "詞曲創作", "Get in touch for collaborations and opportunities": "歡迎來信洽談合作", "Fudan University • Shanghai": "復旦大學 • 上海", "Sichuan Conservatory of Music • Chengdu": "四川音樂學院 • 成都", "Email": "電子郵件", "Institution": "任職單位", "School of Media, Sichuan Conservatory of Music": "四川音樂學院傳媒學院", "Status": "現職", "Lecturer / Music Producer": "講師／音樂製作人", "Social Media": "社群媒體", "Academic": "學術", "Languages": "語言", "Mandarin": "中文", "English": "英文", "Japanese": "日文", "Hokkien": "台語", "PhD": "博士", "Flip through the rack and pull a record out to see what is inside.": "翻翻唱片架，抽一張出來，看看裡面是什麼。", "Put it back": "放回去", "Enter Research & Project": "進入《研究與計畫》", "Enter Industry Exp.": "進入《產業經歷》", "Enter Live Session": "進入《教學現場》", "Enter Reviews / Articles": "進入《評論與文章》", "Enter Life Productions": "進入《音樂影像製作》", "Enter Research Lab": "進入《研究實驗室》", "Journal articles, book chapters, conference papers and funded projects. Start here for Jim’s academic work.": "期刊論文、專書章節、研討會發表和研究計畫。想看 Jim 的學術成果，從這張開始。", "Ten years in music platforms, television, artist management and live events, before and alongside the academic work.": "音樂平台、電視製作、藝人經紀與現場活動的十年實務，走在學術之前，也與學術並行。", "Courses Jim has taught, guest lectures he has given, and photos from the classroom.": "Jim 教過的課、受邀的講座，還有課堂現場的照片。", "Performing arts criticism and commentary Jim has published.": "Jim 發表過的表演藝術評論與文化觀察。", "A cappella arrangements, music videos and other things Jim made himself. You can play them here.": "阿卡貝拉編曲、MV 和其他 Jim 親手做的作品，可以直接在這裡播放。", "Interactive music tools and data visualisations built from the research. Open them and try.": "從研究長出來的互動音樂工具與資料視覺化，打開來玩玩看。", "Hi, I’m Si Lü-Ji, Jim’s digital human. I keep this record store. What are you looking for?": "嗨，我是司律極，Jim 的數字人，這間星空唱片行的店長。想找什麼？", "Who is Jim?": "Jim 是誰？", "His research": "他的研究", "His industry work": "他的產業經歷", "His teaching": "他的教學", "His writing": "他的評論文章", "Music and videos": "音樂與影像作品", "Tools to try": "可以玩的工具", "Get in touch": "聯絡他", "Tip: click the photo in the top-left corner to switch between English and 中文.": "小提示：點左上角的照片，可以切換中文和英文。", "Digital Human 數字人": "數字人"};
     var root = document.documentElement, zh = false, busy = false;
     function norm(t) { return t.replace(/\s+/g, ' ').trim(); }
-    function skip(el) { return !el || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName) || (el.closest && el.closest('.chinese-title, .chinese-hover, .bilingual-item, .bilingual-text, .hero-bilingual, .lecture-tag, svg, .fx-dh-card')); }
+    function skip(el) { return !el || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName) || (el.closest && el.closest('.chinese-title, .chinese-hover, .bilingual-item, .bilingual-text, .hero-bilingual, .lecture-tag, svg')); }
     function apply(scope) {
       busy = true;
       var w = document.createTreeWalker(scope || document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
@@ -6875,11 +6963,69 @@
         if (busy || !zh) return;
         for (var i = 0; i < ms.length; i++) { var t = ms[i].target; apply(t.nodeType === 3 ? t.parentNode : t); }
       });
-      var watch = function () { document.querySelectorAll('.fx-cab-caption, #page-home main').forEach(function (el) { mo.observe(el, { childList: true, subtree: true, characterData: true }); }); };
+      var watch = function () { document.querySelectorAll('.fx-pull, .fx-dh-card, #page-home main').forEach(function (el) { mo.observe(el, { childList: true, subtree: true, characterData: true }); }); };
       setTimeout(watch, 1500);
     }
     var saved = null; try { saved = localStorage.getItem('fx-lang'); } catch (e) {}
     if (saved === 'zh') setTimeout(function () { set(true, true); }, 1600);
+  })();
+  </script>
+  <!-- ============================================
+         STARLIGHT — pointer glow and 3D reveal on content panels
+         ============================================ -->
+  <script>
+  (function () {
+    'use strict';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      var b = e.target.closest && e.target.closest('.section-block'); if (!b) return;
+      var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('fx-in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    function stagger(scope) {
+      scope.querySelectorAll('.space-y-4, .space-y-6, .grid, .flex.flex-wrap').forEach(function (g) {
+        if (g.closest('.fx-st')) return;
+        var kids = g.children; if (kids.length < 2 || kids.length > 40) return;
+        for (var i = 0; i < kids.length; i++) { kids[i].classList.add('fx-st'); kids[i].style.setProperty('--k', Math.min(i, 10)); }
+      });
+    }
+    function arm(page) {
+      if (!page) return;
+      /* hero text and cover come in one after another every time the page opens */
+      var hero = page.querySelector(':scope > section');
+      if (hero) {
+        var col = hero.querySelector('.max-w-7xl') || hero;
+        var t = page.id === 'page-home' ? col : (col.querySelector('.flex') || col);
+        t.classList.remove('fx-hero-in'); void t.offsetWidth; t.classList.add('fx-hero-in');
+        hero.__fxPar = col; col.classList.add('fx-par');
+      }
+      if (page.__fxArmed) return; page.__fxArmed = true;
+      page.querySelectorAll('.section-block').forEach(function (b) { b.classList.add('fx-reveal'); stagger(b); io.observe(b); });
+      if (page.id === 'page-home') {
+        var recs = page.querySelectorAll('.fx-rec');
+        recs.forEach(function (r, i) { r.classList.add('fx-st'); r.style.setProperty('--k', i); io.observe(r); });
+      }
+    }
+    /* foreground moves with the scroll: the hero drifts up and fades while the sky stays put */
+    var tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var page = document.querySelector('.page.active'), hero = page && page.querySelector(':scope > section');
+        if (!hero || !hero.__fxPar) return;
+        var y = window.pageYOffset || 0, h = hero.offsetHeight || 1, p = Math.min(1, y / h);
+        hero.__fxPar.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0) scale(' + (1 - p * 0.05).toFixed(3) + ')';
+        hero.__fxPar.style.opacity = (1 - p * 0.9).toFixed(3);
+      });
+    }, { passive: true });
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].target.classList.contains('active')) { arm(ms[i].target); return; } });
+      document.querySelectorAll('.page').forEach(function (p) { mo.observe(p, { attributes: true, attributeFilter: ['class'] }); });
+    }
+    setTimeout(function () { arm(document.querySelector('.page.active')); }, 300);
   })();
   </script>
  </body>
