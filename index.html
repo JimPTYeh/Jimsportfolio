@@ -6831,7 +6831,7 @@
       var pull = el('div', 'fx-pull'); pull.setAttribute('role', 'dialog'); pull.setAttribute('aria-modal', 'true'); pull.setAttribute('aria-labelledby', 'fx-pull-title');
       pull.innerHTML = '<div class="fx-pull-in"><div class="fx-pull-art"><span class="fx-pull-disc"></span><span class="fx-pull-cover"><img alt=""></span></div>' +
         '<div class="fx-pull-text"><p class="fx-pull-sub"></p><h3 id="fx-pull-title"></h3><p class="fx-pull-desc"></p>' +
-        '<div class="fx-pull-btns"><button type="button" class="fx-pull-go"></button><button type="button" class="fx-pull-back">Put it back</button></div></div></div>';
+        '<div class="fx-pull-btns"><button type="button" class="fx-pull-go"></button></div></div></div>';
       document.body.appendChild(pull);
       var art = pull.querySelector('.fx-pull-art'), cur = -1, lastFocus = null;
       function openAt(i) {
@@ -6859,7 +6859,6 @@
       }
       items.forEach(function (it, i) { it.b.addEventListener('click', function () { if (row.classList.contains('is-drag')) return; openAt(i); }); });
       pull.querySelector('.fx-pull-go').addEventListener('click', function () { close(true); });
-      pull.querySelector('.fx-pull-back').addEventListener('click', function () { close(false); });
       pull.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('.fx-pull-cover, .fx-pull-disc, .fx-pull-text'))) close(false); });
       document.addEventListener('keydown', function (e) {
         if (cur < 0) return;
