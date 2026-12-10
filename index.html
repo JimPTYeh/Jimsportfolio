@@ -7013,7 +7013,7 @@
         mv.addEventListener('load', function () { document.documentElement.classList.add('fx-dh-on'); if (!reduce) walk(); });
         /* he strolls along the bottom of the page like the old pixel walker did */
         function walk() {
-          var x = 0, dir = -1, rest = 120, hover = false, last = 0, face = 0, FRONT = -18, SIDE = 62;
+          var x = 0, dir = -1, rest = 120, hover = false, last = 0, face = 0, FRONT = -18, SIDE = 74;
           box.addEventListener('pointerenter', function () { hover = true; }); box.addEventListener('pointerleave', function () { hover = false; });
           function turn(a) { face = a; mv.setAttribute('camera-orbit', a + 'deg 82deg 118%'); }
           function step(ms) {
@@ -7023,7 +7023,8 @@
             var range = Math.min(window.innerWidth * 0.42, 560);
             var open = box.classList.contains('open');
             if (open || hover) { if (face !== FRONT) turn(FRONT); box.style.setProperty('--wy', '0px'); return; }
-            if (rest > 0) { rest--; if (rest === 0) turn(dir < 0 ? SIDE : -SIDE); box.style.setProperty('--wy', '0px'); return; }
+            if (rest > 0) { rest--; box.style.setProperty('--wy', '0px'); return; }
+            var want = dir < 0 ? SIDE : -SIDE; if (face !== want) turn(want);   /* always face the way he is walking */
             x += dir * 30 * dt;
             if (x < -range) { x = -range; dir = 1; rest = 150; turn(FRONT); }
             if (x > 0) { x = 0; dir = -1; rest = 220; turn(FRONT); }
