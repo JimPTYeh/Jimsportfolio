@@ -2284,6 +2284,45 @@
         html.fx-zh #page-home .hero-title-serif { font-family: var(--f-han) !important; font-weight: 500 !important; letter-spacing: .04em !important; }
         html.fx-zh #page-home .hero-title-serif .ital { font-style: normal; padding-right: 0; margin-right: -.22em; }
         html.fx-zh .fx-dh-card h4 { font-family: var(--f-han); }
+
+        /* ---------- more depth: tilting sleeves, discs with labels, reflections ---------- */
+        [data-tilt] { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+        [data-tilt].is-tilting { transition: transform .08s linear; }
+        .fx-glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(60% 60% at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,.42), rgba(255,255,255,0) 62%); mix-blend-mode: soft-light; opacity: .9; z-index: 3; }
+
+        /* pulled-out record */
+        .fx-pull-art { perspective: 1100px; }
+        .fx-pull-tilt { position: absolute; inset: 0; display: block; }
+        .fx-pull-cover { transform: translateZ(26px); box-shadow: 1px 1px 0 #26306b, 2px 2px 0 #222b62, 3px 3px 0 #1e2658, 4px 4px 0 #1a214e, 5px 5px 0 #161c44, 0 40px 90px -20px rgba(0,0,0,.9), 0 0 80px -10px var(--c) !important; }
+        .fx-pull-disc { transform: translateZ(8px); box-shadow: 0 0 0 1.5px #000, 1px 2px 0 #0c0c0c, 2px 4px 0 #080808, 0 18px 40px rgba(0,0,0,.75); }
+        .fx-pull.spun .fx-pull-disc { transform: translateZ(8px) translateX(46%); }
+        .fx-pull-disc i, .fx-sleeve-disc i { position: absolute; left: 33%; top: 33%; width: 34%; height: 34%; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 0 2px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.25); animation: fxSpin 5s linear infinite; }
+        .fx-pull-disc i::after, .fx-sleeve-disc i::after { content: ''; position: absolute; left: 44%; top: 44%; width: 12%; height: 12%; border-radius: 50%; background: #05060f; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+
+        /* inner pages: the cover becomes a sleeve with its record */
+        .fx-sleeve { position: relative; flex: 0 0 auto; display: block; perspective: 1000px; margin-right: clamp(34px, 6vw, 88px); animation: fxFloat 7s ease-in-out infinite; }
+        .fx-hero-in > .fx-sleeve { animation: fxHeroIn .9s cubic-bezier(.2,.7,.2,1) both, fxFloat 7s ease-in-out .9s infinite !important; }
+        .fx-sleeve-in { position: relative; display: block; }
+        .fx-sleeve-in > .page-cover-img, .fx-sleeve-in > .w-52.h-52 { position: relative; z-index: 2; display: block; animation: none !important; opacity: 1 !important; transform: translateZ(24px) !important; margin: 0 !important; box-shadow: 1px 1px 0 #26306b, 2px 2px 0 #222b62, 3px 3px 0 #1e2658, 4px 4px 0 #1a214e, 0 34px 70px -22px rgba(0,0,0,.9), 0 0 70px -12px var(--accent-glow) !important; }
+        .fx-sleeve-disc { position: absolute; z-index: 1; top: 4%; left: 4%; width: 92%; height: 92%; border-radius: 50%; transform: translateZ(6px) translateX(34%); transition: transform .8s cubic-bezier(.2,.7,.2,1); background: radial-gradient(circle, var(--accent) 0 17%, #0a0a0a 17.5% 19%, transparent 19.5%), repeating-radial-gradient(circle, #181818 0 2px, #050505 2px 4px); box-shadow: 0 0 0 1.5px #000, 1px 2px 0 #0c0c0c, 2px 4px 0 #080808, 0 18px 40px rgba(0,0,0,.7); }
+        .fx-sleeve-disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, rgba(255,255,255,0) 0 8%, rgba(255,255,255,.24) 12%, rgba(255,255,255,0) 18% 55%, rgba(255,255,255,.16) 62%, rgba(255,255,255,0) 68%); animation: fxSpin 3.4s linear infinite; }
+        .fx-sleeve:hover .fx-sleeve-disc { transform: translateZ(6px) translateX(52%); }
+        .fx-sleeve .fx-glare { z-index: 4; transform: translateZ(25px); border-radius: 10px; }
+        .fx-sleeve::after { content: ''; position: absolute; left: 4%; right: -30%; bottom: -26px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); filter: blur(6px); z-index: 0; }
+        @media (max-width: 760px) { .fx-sleeve { margin-right: 0; margin-bottom: 8px; } .fx-sleeve-disc { transform: translateZ(6px) translateX(26%); } }
+
+        /* rack: reflections on the shelf, sleeve thickness, light sweep */
+        .fx-rec-face { -webkit-box-reflect: below 5px linear-gradient(transparent 68%, rgba(255,255,255,.2)); box-shadow: 1px 0 0 #2a3472, 2px 0 0 #232c64, 3px 0 0 #1c2456, 0 22px 46px -10px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08); }
+        .fx-rec-face::before { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.5) 48%, transparent 62%); transform: translateX(-130%); transition: transform .9s ease; mix-blend-mode: soft-light; }
+        .fx-rec:hover .fx-rec-face::before, .fx-rec:focus-visible .fx-rec-face::before { transform: translateX(130%); }
+        .fx-rec:hover .fx-rec-in, .fx-rec:focus-visible .fx-rec-in { transform: rotateY(12deg) rotateX(4deg) translateY(-30px) translateZ(70px); }
+        .fx-rec:hover .fx-rec-disc, .fx-rec:focus-visible .fx-rec-disc { transform: translateZ(-4px) translateX(34%) rotate(50deg); }
+
+
+        /* tiles tilt with the pointer instead of a fixed turn */
+        .album-card:hover > .relative, .album-card:focus-visible > .relative { transform: none; }
+        .album-card > .relative .fx-glare { z-index: 3; border-radius: 10px; }
+        @media (prefers-reduced-motion: reduce) { .fx-sleeve, .fx-pull-disc i, .fx-sleeve-disc i, .fx-sleeve-disc::after { animation: none !important; } }
   </style>
  </head>
  <body class="antialiased bg-black text-white">
@@ -7148,7 +7187,7 @@
 
       /* pulled-out view */
       var pull = el('div', 'fx-pull'); pull.setAttribute('role', 'dialog'); pull.setAttribute('aria-modal', 'true'); pull.setAttribute('aria-labelledby', 'fx-pull-title');
-      pull.innerHTML = '<div class="fx-pull-in"><div class="fx-pull-art"><span class="fx-pull-disc"></span><span class="fx-pull-cover"><img alt=""></span></div>' +
+      pull.innerHTML = '<div class="fx-pull-in"><div class="fx-pull-art"><span class="fx-pull-tilt" data-tilt="16"><span class="fx-pull-disc"><i></i></span><span class="fx-pull-cover"><img alt=""><b class="fx-glare"></b></span></span></div>' +
         '<div class="fx-pull-text"><p class="fx-pull-sub"></p><h3 id="fx-pull-title"></h3><p class="fx-pull-desc"></p>' +
         '<div class="fx-pull-btns"><button type="button" class="fx-pull-go"></button></div></div></div>';
       document.body.appendChild(pull);
@@ -7156,7 +7195,7 @@
       function openAt(i) {
         var it = items[i]; cur = i; lastFocus = it.b;
         pull.style.setProperty('--c', it.color);
-        pull.querySelector('img').src = it.img;
+        pull.querySelector('img').src = it.img; pull.querySelector('.fx-pull-disc i').style.backgroundImage = 'url("' + it.img + '")';
         pull.querySelector('h3').textContent = it.title;
         pull.querySelector('.fx-pull-sub').textContent = it.desc;
         pull.querySelector('.fx-pull-desc').textContent = ABOUT[it.title] || it.desc;
@@ -7648,6 +7687,59 @@
       bar.style.setProperty('--prx', ((0.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2) + 'deg');
     }, { passive: true });
     foot.addEventListener('pointerleave', function () { bar.style.setProperty('--pry', '0deg'); bar.style.setProperty('--prx', '0deg'); });
+  })();
+  </script>
+  <!-- ============================================
+         DEPTH — sleeves and tiles that tilt toward the pointer, page covers with their records
+         ============================================ -->
+  <script>
+  (function () {
+    'use strict';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* inner pages: wrap each cover in a sleeve with a record behind it */
+    document.querySelectorAll('.page:not(#page-home) > section .page-cover-img, #page-contact > section .w-52.h-52').forEach(function (cv) {
+      if (cv.closest('.fx-sleeve')) return;
+      var w = document.createElement('span'); w.className = 'fx-sleeve';
+      var inn = document.createElement('span'); inn.className = 'fx-sleeve-in'; inn.setAttribute('data-tilt', '15'); inn.setAttribute('data-tilt-zone', 'section');
+      var d = document.createElement('span'); d.className = 'fx-sleeve-disc'; d.setAttribute('aria-hidden', 'true');
+      var lab = document.createElement('i'); var src = cv.tagName === 'IMG' ? cv.getAttribute('src') : null;
+      if (src) lab.style.backgroundImage = 'url("' + src + '")'; else lab.style.background = 'var(--accent)';
+      d.appendChild(lab);
+      var g = document.createElement('b'); g.className = 'fx-glare';
+      cv.parentNode.insertBefore(w, cv); w.appendChild(inn); inn.appendChild(d); inn.appendChild(cv); inn.appendChild(g);
+    });
+    /* tiles */
+    document.querySelectorAll('.album-card > .relative').forEach(function (r) {
+      r.setAttribute('data-tilt', '14'); r.setAttribute('data-tilt-zone', '.album-card');
+      var sq = r.querySelector('.aspect-square') || r.firstElementChild;
+      if (sq && !sq.querySelector('.fx-glare')) { var g = document.createElement('b'); g.className = 'fx-glare'; sq.appendChild(g); }
+    });
+    if (reduce) return;
+    var pending = null, raf = 0, active = [];
+    function run() {
+      raf = 0; var e = pending; if (!e) return;
+      var hit = [];
+      document.querySelectorAll('[data-tilt]').forEach(function (el) {
+        if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') return;
+        var zs = el.getAttribute('data-tilt-zone'), zone = zs ? el.closest(zs) : el; if (!zone) zone = el;
+        var zr = zone.getBoundingClientRect();
+        if (e.clientX < zr.left || e.clientX > zr.right || e.clientY < zr.top || e.clientY > zr.bottom) return;
+        var r = el.getBoundingClientRect(), max = parseFloat(el.getAttribute('data-tilt')) || 12;
+        var dx = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width, zr.width * 0.5), dy = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height, zr.height * 0.5);
+        dx = Math.max(-1, Math.min(1, dx * 1.6)); dy = Math.max(-1, Math.min(1, dy * 1.6));
+        el.classList.add('is-tilting');
+        el.style.transform = 'rotateY(' + (dx * max).toFixed(2) + 'deg) rotateX(' + (-dy * max * 0.8).toFixed(2) + 'deg)';
+        el.style.setProperty('--gx', (50 - dx * 40).toFixed(0) + '%'); el.style.setProperty('--gy', (40 - dy * 40).toFixed(0) + '%');
+        hit.push(el);
+      });
+      active.forEach(function (el) { if (hit.indexOf(el) < 0) { el.classList.remove('is-tilting'); el.style.transform = ''; } });
+      active = hit;
+    }
+    document.addEventListener('pointermove', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; pending = e; if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+    document.addEventListener('pointerleave', function () { active.forEach(function (el) { el.classList.remove('is-tilting'); el.style.transform = ''; }); active = []; });
+    /* the rack's vanishing point follows the pointer */
+    var row = document.querySelector('.fx-rack-row');
+    if (row) row.addEventListener('pointermove', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; var r = row.getBoundingClientRect(); row.style.perspectiveOrigin = ((e.clientX - r.left) / r.width * 100).toFixed(1) + '% ' + (20 + (e.clientY - r.top) / r.height * 40).toFixed(1) + '%'; }, { passive: true });
   })();
   </script>
  </body>
