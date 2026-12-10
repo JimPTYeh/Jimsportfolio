@@ -2385,7 +2385,7 @@
            Polished with the unslop method (Damir Sokolovsky, @heydamir, CC BY 4.0): no gradient text, no colored glows,
            sentence-case labels, one easing curve. Light comes from the top-left everywhere.
            ============================================ */
-        :root { --ease: cubic-bezier(.2,.7,.2,1); --slab: rgba(11,17,48,.74); --slab-hi: rgba(190,208,255,.2); --lip-1: #111a4a; --lip-2: #0c133a; --lip-3: #080d2b; --brass-lip: #7c5a1e; }
+        :root { --ease: cubic-bezier(.2,.7,.2,1); --slab: rgba(17,26,70,.82); --slab-hi: rgba(200,216,255,.34); --lip-1: #111a4a; --lip-2: #0c133a; --lip-3: #080d2b; --brass-lip: #7c5a1e; }
 
         /* far plane: the two cloud layers sit at different depths and answer the pointer */
         .fx-sky i.a { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -6px); }
@@ -2425,20 +2425,22 @@
         .section-block, .bg-\[\#181818\], .award-item, .album-card.featured-bot, .modal-content, #jim-intro-box, .fx-dh-card, #hud {
             background-color: var(--slab);
             border: 1px solid rgba(160,185,255,.16); border-top-color: var(--slab-hi); border-bottom-color: rgba(4,7,20,.9);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 0 var(--lip-1), 0 2px 0 var(--lip-1), 0 3px 0 var(--lip-2), 0 4px 0 var(--lip-2), 0 5px 0 var(--lip-3), 0 6px 0 var(--lip-3), 0 30px 44px -22px rgba(1,3,12,.9);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 0 var(--lip-1), 0 2px 0 var(--lip-1), 0 3px 0 var(--lip-1), 0 4px 0 var(--lip-2), 0 5px 0 var(--lip-2), 0 6px 0 var(--lip-2), 0 7px 0 var(--lip-3), 0 8px 0 var(--lip-3), 0 9px 0 var(--lip-3), 0 10px 0 #050920, 0 22px 28px -6px rgba(1,3,12,.8), 0 52px 70px -20px rgba(1,3,12,.95);
         }
         #hud, .fx-dh-card, #jim-intro-box, .modal-content { border-color: rgba(220,185,108,.36); border-top-color: rgba(243,220,162,.6); border-bottom-color: rgba(4,7,20,.9); }
         .section-block::after { display: none; }
+        .bg-\[\#181818\] { background-color: var(--slab) !important; }
+        .section-block, .award-item { margin-bottom: 12px; }
         .section-block:hover::before { opacity: .28; }
         /* rows inside a slab are pressed into it */
-        .bg-\[\#181818\] .bg-white\/5, .section-block .bg-white\/5, .section-block .bg-black\/20 { background-color: rgba(3,6,20,.46) !important; border: 1px solid rgba(160,185,255,.08); border-top-color: rgba(0,0,0,.6); box-shadow: inset 0 2px 5px rgba(0,0,0,.5), 0 1px 0 rgba(190,208,255,.1); }
+        .bg-\[\#181818\] .bg-white\/5, .section-block .bg-white\/5, .section-block .bg-black\/20 { background-color: rgba(3,6,20,.46) !important; border: 1px solid rgba(160,185,255,.08); border-top-color: rgba(0,0,0,.6); box-shadow: inset 0 3px 8px rgba(0,0,0,.65), inset 0 1px 0 rgba(0,0,0,.6), 0 1px 0 rgba(190,208,255,.12); }
         .award-item { transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
-        .award-item:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 1px 0 var(--lip-1), 0 2px 0 var(--lip-1), 0 3px 0 var(--lip-2), 0 4px 0 var(--lip-2), 0 5px 0 var(--lip-2), 0 6px 0 var(--lip-3), 0 7px 0 var(--lip-3), 0 8px 0 var(--lip-3), 0 34px 46px -22px rgba(1,3,12,.95); }
+        .award-item:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 1px 0 var(--lip-1), 0 2px 0 var(--lip-1), 0 3px 0 var(--lip-2), 0 4px 0 var(--lip-2), 0 5px 0 var(--lip-2), 0 6px 0 var(--lip-2), 0 7px 0 var(--lip-3), 0 8px 0 var(--lip-3), 0 9px 0 var(--lip-3), 0 10px 0 var(--lip-3), 0 11px 0 #050920, 0 12px 0 #050920, 0 26px 30px -6px rgba(1,3,12,.85), 0 58px 74px -20px rgba(1,3,12,.95); }
         /* the reveal tips each slab up from the floor of the scene */
         .fx-reveal { transform: perspective(1100px) translateY(44px) translateZ(-60px) rotateX(14deg); }
 
         /* top bar: a shelf with a brass front edge */
-        .glass-nav { background: linear-gradient(180deg, rgba(13,20,58,.86), rgba(7,11,31,.8)); border-bottom: 1px solid rgba(243,220,162,.5); box-shadow: 0 1px 0 #8a6a2c, 0 2px 0 #5f4719, 0 3px 0 rgba(4,7,20,.9), 0 18px 30px -18px rgba(1,3,12,.9); }
+        .glass-nav { background: linear-gradient(180deg, rgba(13,20,58,.86), rgba(7,11,31,.8)); border-bottom: 1px solid rgba(243,220,162,.5); box-shadow: 0 1px 0 #8a6a2c, 0 2px 0 #5f4719, 0 3px 0 #3d2d0f, 0 4px 0 rgba(4,7,20,.9), 0 14px 22px -6px rgba(1,3,12,.8), 0 34px 44px -18px rgba(1,3,12,.9); }
         .nav-logo-img, .nav-logo-img:hover { box-shadow: 0 0 0 1.5px var(--gold), 0 3px 0 1px #5f4719, 0 10px 14px -6px rgba(1,3,12,.9); }
         /* nav keys: raised on hover, pressed in while their page is open */
         nav [id^="nav-"] { border-radius: 10px; border: 1px solid transparent; transition: color .15s ease, background-color .15s ease, transform .15s var(--ease), box-shadow .15s var(--ease); }
@@ -2450,37 +2452,37 @@
 
         /* ---------- near plane: brass keys ---------- */
         #page-home > section button.bg-blue-500, .fx-pull-go {
-            background: linear-gradient(180deg, #f6e3b0, #dcb96c) !important; color: #141a3a; border: 0; border-radius: 14px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 5px 0 var(--brass-lip), 0 16px 20px -8px rgba(1,3,12,.85) !important;
+            background: linear-gradient(180deg, #f6e3b0, #dcb96c) !important; color: #141a3a; border: 0; border-radius: 14px; margin-bottom: 6px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 4px 0 #a07a30, 0 8px 0 var(--brass-lip), 0 14px 14px -2px rgba(1,3,12,.75), 0 30px 34px -8px rgba(1,3,12,.9) !important;
             transform: translateY(-2px); transition: transform .12s var(--ease), box-shadow .12s var(--ease), background-color .12s ease;
         }
-        #page-home > section button.bg-blue-500:hover, .fx-pull-go:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 6px 0 var(--brass-lip), 0 20px 22px -8px rgba(1,3,12,.85) !important; }
-        #page-home > section button.bg-blue-500:active, .fx-pull-go:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 1px 0 var(--brass-lip), 0 6px 10px -6px rgba(1,3,12,.85) !important; }
+        #page-home > section button.bg-blue-500:hover, .fx-pull-go:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 5px 0 #a07a30, 0 10px 0 var(--brass-lip), 0 18px 16px -2px rgba(1,3,12,.75), 0 36px 38px -8px rgba(1,3,12,.9) !important; }
+        #page-home > section button.bg-blue-500:active, .fx-pull-go:active { transform: translateY(5px); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 2px 0 var(--brass-lip), 0 6px 10px -4px rgba(1,3,12,.85) !important; }
         #page-home > section button.bg-blue-500:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-        .player-btn-play { box-shadow: 0 5px 0 var(--brass-lip), 0 14px 18px -6px rgba(1,3,12,.9), inset 0 1px 0 rgba(255,255,255,.8); }
+        .player-btn-play { box-shadow: 0 3px 0 #a07a30, 0 6px 0 var(--brass-lip), 0 12px 12px -2px rgba(1,3,12,.8), 0 24px 26px -8px rgba(1,3,12,.95), inset 0 1px 0 rgba(255,255,255,.8); }
         .player-btn-play:active { box-shadow: 0 1px 0 var(--brass-lip), 0 6px 10px -6px rgba(1,3,12,.9), inset 0 1px 0 rgba(255,255,255,.8); }
         /* quiet keys: the same shape in night-blue board */
         .back-btn, .px-btn, .cite-btn, .fx-pull-back, .fx-ufo-pill, .fx-dh-nav button, .fx-cab-nav {
             border-radius: 12px; border: 1px solid rgba(160,185,255,.2); border-top-color: rgba(190,208,255,.34); background: rgba(13,20,58,.82); color: #f5f1e4;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 3px 0 var(--lip-3), 0 10px 14px -8px rgba(1,3,12,.85);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 0 var(--lip-1), 0 4px 0 var(--lip-3), 0 5px 0 #050920, 0 10px 10px -2px rgba(1,3,12,.7), 0 22px 24px -8px rgba(1,3,12,.9);
             transition: transform .12s var(--ease), box-shadow .12s var(--ease), border-color .12s ease, background-color .12s ease, color .12s ease;
         }
         .back-btn:hover, .px-btn:hover, .cite-btn:hover, .cite-btn:focus-visible, .fx-pull-back:hover, .fx-ufo-hit:hover .fx-ufo-pill, .fx-dh-nav button:hover {
             transform: translateY(-1px); background: rgba(20,29,78,.9); border-color: rgba(220,185,108,.5); border-top-color: rgba(243,220,162,.7);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 0 var(--lip-3), 0 14px 16px -8px rgba(1,3,12,.85);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 3px 0 var(--lip-1), 0 5px 0 var(--lip-3), 0 6px 0 #050920, 0 13px 12px -2px rgba(1,3,12,.7), 0 28px 28px -8px rgba(1,3,12,.9);
         }
-        .back-btn:active, .px-btn:active, .cite-btn:active, .fx-pull-back:active, .fx-ufo-hit:active .fx-ufo-pill, .fx-dh-nav button:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 1px 0 var(--lip-3); }
+        .back-btn:active, .px-btn:active, .cite-btn:active, .fx-pull-back:active, .fx-ufo-hit:active .fx-ufo-pill, .fx-dh-nav button:active { transform: translateY(4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 1px 0 var(--lip-3), 0 4px 6px -2px rgba(1,3,12,.8); }
         .cite-btn { border-radius: 10px; }
         .fx-pull-go, .fx-pull-back { border-radius: 14px; }
         .fx-ufo-pill { backdrop-filter: none; -webkit-backdrop-filter: none; }
         .album-card.featured-bot .bot-tag { font-family: var(--f-serif); font-style: italic; font-size: 12px; letter-spacing: 0; text-transform: none; }
-        .album-card.featured-bot .qr-slot { box-shadow: 0 3px 0 var(--lip-3), 0 14px 18px -8px rgba(1,3,12,.85); }
-        .album-card.featured-bot:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 0 var(--lip-1), 0 2px 0 var(--lip-1), 0 3px 0 var(--lip-2), 0 4px 0 var(--lip-2), 0 5px 0 var(--lip-3), 0 6px 0 var(--lip-3), 0 30px 44px -22px rgba(1,3,12,.9); }
+        .album-card.featured-bot .qr-slot { box-shadow: 0 3px 0 #cfc9e0, 0 6px 0 #8f8aa6, 0 14px 14px -2px rgba(1,3,12,.75), 0 30px 30px -8px rgba(1,3,12,.9); }
+        .album-card.featured-bot:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 0 var(--lip-1), 0 2px 0 var(--lip-1), 0 3px 0 var(--lip-1), 0 4px 0 var(--lip-2), 0 5px 0 var(--lip-2), 0 6px 0 var(--lip-2), 0 7px 0 var(--lip-3), 0 8px 0 var(--lip-3), 0 9px 0 var(--lip-3), 0 10px 0 #050920, 0 22px 28px -6px rgba(1,3,12,.8), 0 52px 70px -20px rgba(1,3,12,.95); }
         /* tags are small plates set into the slab, not keys */
         .px-sticker { box-shadow: inset 0 1px 2px rgba(0,0,0,.5); }
 
         /* cover photo on the profile page stands off the page like the sleeves do */
-        .profile-img-container { box-shadow: 0 1px 0 var(--lip-1), 0 3px 0 var(--lip-2), 0 6px 0 var(--lip-3), 0 34px 44px -22px rgba(1,3,12,.9); }
+        .profile-img-container { box-shadow: 0 3px 0 var(--lip-1), 0 6px 0 var(--lip-2), 0 10px 0 var(--lip-3), 0 22px 26px -6px rgba(1,3,12,.8), 0 54px 64px -20px rgba(1,3,12,.95); }
         .page-cover-img { box-shadow: 0 30px 44px -22px rgba(1,3,12,.9); }
 
         @media (max-width: 760px) {
