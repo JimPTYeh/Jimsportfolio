@@ -93,8 +93,19 @@
             border: 6px solid transparent;
             border-top-color: rgba(30, 58, 138, 0.95);
         }
-        .has-citation { position: relative; display: block; cursor: help; }
-        .has-citation:hover .citation-tooltip { display: block; animation: fadeIn 0.25s ease-out; }
+        .has-citation { position: relative; display: block; }
+        /* the citation opens from the cite button at the end of each entry (hover or keyboard focus); a click copies it */
+        .has-citation.cite-open .citation-tooltip { display: block; animation: fadeIn 0.25s ease-out; }
+        .has-citation .citation-tooltip { left: auto; right: 8px; transform: none; }
+        .has-citation .citation-tooltip::after { left: auto; right: 34px; transform: none; }
+        .cite-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); color: #cbd5e1; font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+        .cite-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+        .cite-btn:hover, .cite-btn:focus-visible { color: #fff; border-color: var(--accent, #60a5fa); background: var(--accent-dim, rgba(96,165,250,.16)); outline: none; }
+        .cite-btn.is-copied { color: #86efac; border-color: rgba(134,239,172,.6); }
+        .cite-btn .zh, html.fx-zh .cite-btn .en { display: none; } html.fx-zh .cite-btn .zh { display: inline; }
+        .cite-btn .done, .cite-btn.is-copied .idle { display: none; } .cite-btn.is-copied .done { display: inline-flex; align-items: center; gap: 6px; }
+        .cite-btn .idle { display: inline-flex; align-items: center; gap: 6px; }
+        @media (max-width: 760px) { .cite-btn { padding: 6px 8px; } .cite-btn .lbl { display: none; } }
 
         .bilingual-item { position: relative; }
         .bilingual-item .chinese-title {
@@ -7373,6 +7384,48 @@
       window.fxOpenNowPlaying = openNP;
       sync();
     })();
+  })();
+  </script>
+  <!-- ============================================
+         PUBLICATIONS — a cite button at the end of each entry: hover shows the citation, click copies it
+         ============================================ -->
+  <script>
+  (function () {
+    'use strict';
+    var QUOTE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 17.5V13c0-3.6 1.9-6.3 5.2-7.5l.8 1.7C8.2 8 7.3 9.3 7.1 11H10v6.5H4zm10 0V13c0-3.6 1.9-6.3 5.2-7.5l.8 1.7c-1.8.8-2.7 2.1-2.9 3.8H20v6.5h-6z"/></svg>';
+    var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    function text(tipEl) {
+      var c = tipEl.cloneNode(true), label = c.querySelector('strong'); if (label) label.remove();
+      return c.textContent.replace(/\s+/g, ' ').replace(/\s+([,.;:)])/g, '$1').replace(/\(\s+/g, '(').replace(/(\d)\s+\((?=\d)/g, '$1(').trim();
+    }
+    function copy(t) {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function () { return legacy(t); });
+      return legacy(t);
+    }
+    function legacy(t) {
+      return new Promise(function (ok, fail) {
+        var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta); ta.select(); var done = false; try { done = document.execCommand('copy'); } catch (e) {} ta.remove(); done ? ok() : fail();
+      });
+    }
+    document.querySelectorAll('.has-citation').forEach(function (row) {
+      var tipEl = row.querySelector('.citation-tooltip'); if (!tipEl || row.querySelector('.cite-btn')) return;
+      var b = document.createElement('span'); b.className = 'cite-btn'; b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+      b.setAttribute('aria-label', 'Copy citation 複製引用格式');
+      b.innerHTML = '<span class="idle">' + QUOTE + '<span class="lbl"><span class="en">Cite</span><span class="zh">引用</span></span></span>' +
+        '<span class="done">' + CHECK + '<span class="lbl"><span class="en">Copied</span><span class="zh">已複製</span></span></span>';
+      row.insertBefore(b, tipEl);
+      var t = 0;
+      function open(on) { row.classList.toggle('cite-open', on); }
+      function go(e) {
+        e.preventDefault(); e.stopPropagation();   /* some entries are links: the button must not follow them */
+        copy(text(tipEl)).then(function () { b.classList.add('is-copied'); clearTimeout(t); t = setTimeout(function () { b.classList.remove('is-copied'); }, 1800); }, function () { open(true); });
+      }
+      b.addEventListener('pointerenter', function () { open(true); }); b.addEventListener('pointerleave', function () { open(false); });
+      b.addEventListener('focus', function () { open(true); }); b.addEventListener('blur', function () { open(false); });
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+    });
   })();
   </script>
   <!-- ============================================
