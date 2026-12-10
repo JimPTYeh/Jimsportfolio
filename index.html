@@ -2145,6 +2145,67 @@
         .fx-hero-in > *:nth-child(1) { animation-delay: .05s; } .fx-hero-in > *:nth-child(2) { animation-delay: .15s; } .fx-hero-in > *:nth-child(3) { animation-delay: .25s; } .fx-hero-in > *:nth-child(4) { animation-delay: .35s; } .fx-hero-in > *:nth-child(5) { animation-delay: .45s; } .fx-hero-in > *:nth-child(6) { animation-delay: .55s; }
         @keyframes fxHeroIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .fx-st, .fx-rec.fx-st, .fx-hero-in > * { opacity: 1 !important; transform: none !important; animation: none !important; } }
+
+        /* ---------- 3D player console ---------- */
+        footer { background: linear-gradient(180deg, rgba(14,22,62,.86), rgba(5,8,24,.96)) !important; border-top: 1px solid rgba(220,185,108,.4) !important; box-shadow: 0 -18px 50px -18px rgba(51,85,214,.5), 0 -1px 18px rgba(220,185,108,.18); perspective: 1100px; }
+        footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #f3dca2 50%, transparent); opacity: .8; pointer-events: none; }
+        .player-bar { transform-style: preserve-3d; transform: rotateX(var(--prx, 0deg)) rotateY(var(--pry, 0deg)); transition: transform .25s ease-out; }
+        .fx-pc { position: relative; flex: 0 0 auto; width: 48px; height: 48px; margin-right: 22px; transform-style: preserve-3d; perspective: 400px; cursor: pointer; }
+        .fx-pc .player-cover { position: relative; z-index: 2; border-radius: 5px; transform: rotateY(-22deg) translateZ(6px); transform-origin: 0 50%; box-shadow: 8px 10px 22px -6px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.12); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+        .fx-pc:hover .player-cover { transform: rotateY(-8deg) translateZ(14px) translateY(-3px); }
+        .fx-pc-disc { position: absolute; z-index: 1; top: 2px; left: 6px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #dcb96c 0 16%, #0a0a0a 17% 20%, transparent 21%), repeating-radial-gradient(circle, #1b1b1b 0 1.5px, #050505 1.5px 3px); box-shadow: 0 4px 12px rgba(0,0,0,.7); transform: translateX(6px); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+        .fx-pc-disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, rgba(255,255,255,0) 0 8%, rgba(255,255,255,.3) 12%, rgba(255,255,255,0) 18% 55%, rgba(255,255,255,.2) 62%, rgba(255,255,255,0) 68%); animation: fxSpin 2.4s linear infinite; animation-play-state: paused; }
+        html.fx-playing .fx-pc-disc { transform: translateX(24px); }
+        html.fx-playing .fx-pc-disc::after { animation-play-state: running; }
+        .player-btn-play { width: 42px; height: 42px; color: #141a3a; background: radial-gradient(circle at 34% 28%, #fff6d8, #f3dca2 38%, #c99a45 100%); box-shadow: 0 5px 0 #7c5a1e, 0 12px 22px -4px rgba(220,185,108,.65), inset 0 1px 0 rgba(255,255,255,.8); transform: translateY(-3px) translateZ(20px); transition: transform .12s ease, box-shadow .12s ease; position: relative; }
+        .player-btn-play:hover { background: radial-gradient(circle at 34% 28%, #fffbe9, #f6e3b0 38%, #d4a652 100%); transform: translateY(-4px) translateZ(20px); }
+        .player-btn-play:active { transform: translateY(1px) translateZ(20px); box-shadow: 0 1px 0 #7c5a1e, 0 6px 12px -4px rgba(220,185,108,.5), inset 0 1px 0 rgba(255,255,255,.8); }
+        .player-btn-play::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid rgba(243,220,162,.7); opacity: 0; pointer-events: none; }
+        html.fx-playing .player-btn-play::after { animation: fxRing 1.8s ease-out infinite; }
+        @keyframes fxRing { from { opacity: .8; transform: scale(.85); } to { opacity: 0; transform: scale(1.5); } }
+        .player-btn { color: #c9d2f0; transform: translateZ(10px); }
+        .player-btn:hover { color: #f3dca2; transform: translateZ(10px) translateY(-2px); }
+        .player-progress-row { transform: perspective(500px) rotateX(24deg); transform-origin: 50% 100%; }
+        .player-progress-track { height: 8px !important; border-radius: 6px !important; border: 0 !important; background: linear-gradient(180deg, rgba(0,0,0,.65), rgba(60,80,170,.35)) !important; box-shadow: inset 0 2px 4px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.12); image-rendering: auto; }
+        .player-progress-track:hover { height: 8px !important; }
+        .player-progress-fill, .player-progress-track[data-hp] .player-progress-fill, .player-progress-track:hover .player-progress-fill { background: linear-gradient(180deg, #fff3cf, #dcb96c 55%, #b98f42) !important; border-radius: 6px !important; box-shadow: 0 0 14px rgba(243,220,162,.75); image-rendering: auto; }
+        .player-progress-thumb { display: block !important; right: -9px; width: 18px; height: 18px; background: radial-gradient(circle, #fff 0 18%, rgba(255,243,207,.9) 30%, rgba(243,220,162,0) 70%); box-shadow: none; border-radius: 50%; }
+        .player-progress-thumb::before, .player-progress-thumb::after { content: ''; position: absolute; left: 50%; top: 50%; background: linear-gradient(90deg, transparent, #fff, transparent); width: 30px; height: 1.5px; margin: -.75px 0 0 -15px; }
+        .player-progress-thumb::after { transform: rotate(90deg); width: 22px; margin-left: -11px; }
+        .player-mobile-progress-fill { background: linear-gradient(90deg, #dcb96c, #fff3cf) !important; box-shadow: 0 0 10px rgba(243,220,162,.8); }
+        .px-eq { height: 14px; gap: 3px; }
+        .px-eq span { width: 3px; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, #fff3cf, #dcb96c); box-shadow: 0 0 6px rgba(243,220,162,.6); image-rendering: auto; animation-play-state: paused; transform-origin: 50% 100%; }
+        html.fx-playing .px-eq span { animation-play-state: running; }
+        .player-track-name, .player-track-artist { transform: translateZ(8px); }
+        @media (max-width: 760px) { .player-progress-row { transform: none; } .fx-pc { margin-right: 18px; } }
+        @media (prefers-reduced-motion: reduce) { .player-bar { transform: none; } .fx-pc-disc::after, html.fx-playing .player-btn-play::after { animation: none; } }
+
+        /* ---------- one continuous sky: soften every edge between blocks ---------- */
+        nav.glass-nav { background: linear-gradient(180deg, rgba(6,10,30,.9) 0%, rgba(6,10,30,.62) 55%, rgba(6,10,30,0) 100%) !important; border-bottom: 0 !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; padding-bottom: 26px; perspective: 900px; }
+        nav.glass-nav::before { content: ''; position: absolute; inset: 0 0 26px 0; z-index: -1; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); pointer-events: none; }
+        nav.glass-nav::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: -1; pointer-events: none; background: radial-gradient(40% 120% at 18% 0%, rgba(70,110,255,.28), transparent 70%), radial-gradient(36% 110% at 80% 0%, var(--accent-dim), transparent 70%); }
+        nav.glass-nav button[id^="nav-"] { transition: transform .25s cubic-bezier(.2,.7,.2,1), color .2s ease, text-shadow .2s ease; transform-style: preserve-3d; }
+        nav.glass-nav button[id^="nav-"]:hover { transform: translateY(-2px) translateZ(24px) rotateX(-10deg); text-shadow: 0 0 18px currentColor; }
+        nav.glass-nav button.nav-active { text-shadow: 0 0 16px currentColor; }
+        footer { background: linear-gradient(180deg, rgba(6,10,30,0) 0%, rgba(6,10,30,.7) 34%, rgba(5,8,24,.94) 100%) !important; border-top: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-top: 18px; }
+        footer::before { top: 18px; opacity: .28; }
+        footer::after { content: ''; position: absolute; inset: 18px 0 0 0; z-index: -1; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%); mask-image: linear-gradient(180deg, transparent, #000 40%); pointer-events: none; }
+        #page-home .px-divider { background: none; box-shadow: none; height: 0; }
+        #page-home > section.spotify-gradient { background: none; }
+        [class*="page-gradient-"] { border-bottom: 0 !important; }
+        .section-block { background: linear-gradient(180deg, rgba(12,20,58,.36), rgba(8,13,40,.18)); border: 0; box-shadow: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); border-radius: 26px; }
+        .section-block::after { opacity: .35; }
+        .section-header { border-bottom: 0; padding-bottom: 4px; }
+        .bg-black\/20, .bg-\[\#181818\] { background-color: rgba(10,18,52,.3) !important; border: 0 !important; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+        .fx-rack-plank { background: linear-gradient(90deg, transparent, rgba(220,185,108,.7) 30%, rgba(243,220,162,.9) 50%, rgba(220,185,108,.7) 70%, transparent); height: 2px; }
+        .player-mobile-progress { background: transparent !important; }
+
+        /* 3D staff */
+        .fx-staff { opacity: 1; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 0 6px rgba(243,220,162,.55)); }
+        .fx-staff .l path { fill: url(#fxStaffG); stroke: none; stroke-dasharray: none; }
+        .fx-staff .n { fill: #fff3cf; animation: fxNote 3.6s ease-in-out infinite; animation-delay: var(--d); }
+        @keyframes fxNote { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .fx-staff .n { animation: none; } }
   </style>
  </head>
  <body class="antialiased bg-black text-white">
@@ -6415,16 +6476,29 @@
     ].join('\n');
 
     /* ---------- the record: one quad, shaded as pressed vinyl with a spinning label ---------- */
-    var RVS = ['attribute vec2 q;', XF, 'uniform float uLift, uSize;', 'varying vec2 v;',
-      'void main(){ v = q * uSize; gl_Position = place(vec3(q.x * uSize, uLift, q.y * uSize)); }'].join('\n');
+    var RVS = ['attribute vec2 q;', XF, 'uniform float uLift, uSize;', 'varying vec2 v;', 'varying vec2 vq;',
+      'void main(){ v = q * uSize; vq = q; gl_Position = place(vec3(q.x * uSize, uLift, q.y * uSize)); }'].join('\n');
     var RFS = [
       'precision mediump float;',
       'varying vec2 v;',
+      'varying vec2 vq;',
       'uniform sampler2D uTex;',
-      'uniform float uSpin, uHasTex, uShadow, uA, uAmp;',
+      'uniform float uSpin, uHasTex, uShadow, uA, uAmp, uK;',
       'uniform vec3 uCol;',
       'void main(){',
       '  float r = length(v);',
+      '  float rn = length(vq);',
+      '  if (uShadow > 2.5) {',   /* tractor beam: soft light cone under the saucer */
+      '    float b = smoothstep(1.0, 0.1, rn);',
+      '    gl_FragColor = vec4(mix(vec3(0.55, 0.85, 1.0), uCol, 0.35), b * b * uK * uA * (0.8 + 0.2 * uAmp)); return;',
+      '  }',
+      '  if (uShadow > 1.5) {',   /* glass dome: stacked translucent slices */
+      '    if (rn > 1.0) discard;',
+      '    float rim = smoothstep(0.62, 1.0, rn) * smoothstep(1.0, 0.94, rn);',
+      '    float spec = exp(-dot(vq - vec2(-0.38, -0.30), vq - vec2(-0.38, -0.30)) * 16.0);',
+      '    vec3 gc = mix(vec3(0.55, 0.85, 1.0), vec3(1.0), spec);',
+      '    gl_FragColor = vec4(gc, (0.018 + 0.20 * rim + 0.8 * spec * step(0.9, uK)) * uA); return;',
+      '  }',
       '  if (uShadow > 0.5) { gl_FragColor = vec4(0.0, 0.0, 0.02, smoothstep(1.32, 0.55, r) * 0.55 * uA); return; }',
       '  if (r > 1.0) discard;',
       '  float edge = smoothstep(1.0, 0.985, r);',
@@ -6452,6 +6526,14 @@
       '  col = mix(col, vec3(0.01, 0.01, 0.02), hole);',
       '  col += vec3(0.5) * smoothstep(0.006, 0.0, abs(r - 0.032)) * 0.5;',
       '  col += vec3(0.35) * smoothstep(0.985, 1.0, r) * edge;',
+      '  float la = fract(sth * 14.0 / 6.2832);',
+      '  float lid = floor(sth * 14.0 / 6.2832);',
+      '  float dot2 = smoothstep(0.045, 0.0, length(vec2((la - 0.5) * 6.2832 / 14.0 * r, r - 0.935)));',
+      '  float halo = smoothstep(0.11, 0.0, length(vec2((la - 0.5) * 6.2832 / 14.0 * r, r - 0.935)));',
+      '  float blink = 0.55 + 0.45 * sin(uSpin * 2.0 + lid * 1.7);',
+      '  vec3 lc = mix(vec3(0.45, 0.9, 1.0), vec3(1.0, 0.86, 0.5), step(0.5, fract(lid * 0.5)));',
+      '  col += lc * (dot2 * 1.3 + halo * 0.35) * blink;',
+      '  col += vec3(0.25, 0.3, 0.42) * smoothstep(0.03, 0.0, abs(r - 0.885)) * 0.5;',
       '  gl_FragColor = vec4(col, edge * uA);',
       '}'
     ].join('\n');
@@ -6501,7 +6583,7 @@
     }
     var COMMON = ['uRot', 'uAspect', 'uScale', 'uFlat', 'uC', 'uM', 'uCol', 'uA', 'uAmp'];
     var P = mk(VS, FS, COMMON.concat(['uT', 'uDpr']));
-    var R = mk(RVS, RFS, COMMON.concat(['uLift', 'uSize', 'uTex', 'uSpin', 'uHasTex', 'uShadow']));
+    var R = mk(RVS, RFS, COMMON.concat(['uLift', 'uSize', 'uTex', 'uSpin', 'uHasTex', 'uShadow', 'uK']));
     if (!P || !R) { return; }
     var U = P.u;
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -6584,8 +6666,16 @@
       gl.uniform1f(R.u.uSpin, rot * 2.6); gl.uniform1f(R.u.uHasTex, hasTex);
       gl.uniform1f(R.u.uShadow, 1); gl.uniform1f(R.u.uLift, -0.16); gl.uniform1f(R.u.uSize, 1.34);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      /* tractor beam under the saucer */
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.uniform1f(R.u.uShadow, 3);
+      for (var bi = 0; bi < 9; bi++) { var bt = bi / 8; gl.uniform1f(R.u.uLift, -0.08 - bt * 0.95); gl.uniform1f(R.u.uSize, 0.34 + bt * 0.5); gl.uniform1f(R.u.uK, 0.15 * (1.0 - bt * 0.7)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform1f(R.u.uShadow, 0); gl.uniform1f(R.u.uLift, 0); gl.uniform1f(R.u.uSize, 1.0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      /* glass dome over the label */
+      gl.uniform1f(R.u.uShadow, 2);
+      for (var di = 0; di < 16; di++) { var dh = di / 16 * 0.52; gl.uniform1f(R.u.uLift, 0.01 + dh); gl.uniform1f(R.u.uSize, 0.42 * Math.sqrt(1 - (dh / 0.53) * (dh / 0.53))); gl.uniform1f(R.u.uK, di === 12 ? 1.0 : 0.25); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      gl.uniform1f(R.u.uShadow, 0);
       /* sound rings */
       gl.useProgram(P.p); common(U);
       gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(locA); gl.vertexAttribPointer(locA, 3, gl.FLOAT, false, 0, 0);
@@ -6856,10 +6946,23 @@
     document.body.insertBefore(cv, document.body.firstChild); document.body.insertBefore(sky, cv);
     (function staff() {
       var host = document.querySelector('#page-home > section'); if (!host) return;
-      var p = '', dots = '';
-      for (var k = 0; k < 5; k++) { var o = k * 13; p += '<path d="M 600 ' + (452 + o * .5) + ' C 800 ' + (440 + o) + ', 930 ' + (330 + o) + ', 1110 ' + (275 + o) + ' S 1420 ' + (150 + o) + ', 1640 ' + (232 + o) + '"/>'; }
-      [[742,446,2.2],[905,372,1.6],[1385,196,2.6],[1530,214,1.7]].forEach(function (d) { dots += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '"/>'; });
-      var el = document.createElement('div'); el.innerHTML = '<svg class="fx-staff" viewBox="0 0 1600 460" preserveAspectRatio="none" aria-hidden="true">' + p + dots + '</svg>';
+      /* a five-line staff drawn in perspective: wide and near at the left, thin and far as it reaches the saucer */
+      function C(t) { var u = 1 - t; return [u*u*u*470 + 3*u*u*t*760 + 3*u*t*t*930 + t*t*t*1640, u*u*u*400 + 3*u*u*t*436 + 3*u*t*t*296 + t*t*t*190]; }
+      function sp(t) { return 5 + 30 * Math.pow(1 - t, 1.6); }
+      function th(t) { return 0.5 + 2.4 * Math.pow(1 - t, 1.4); }
+      var N = 60, p = '', notes = '';
+      for (var k = 0; k < 5; k++) {
+        var top = [], bot = [];
+        for (var i = 0; i <= N; i++) { var t = i / N, c = C(t), y = c[1] + (k - 2) * sp(t), w = th(t) / 2; top.push(c[0].toFixed(1) + ' ' + (y - w).toFixed(1)); bot.unshift(c[0].toFixed(1) + ' ' + (y + w).toFixed(1)); }
+        p += '<path d="M' + top.join(' L') + ' L' + bot.join(' L') + ' Z"/>';
+      }
+      [[0.10, 1], [0.19, -1], [0.27, 2], [0.36, 0], [0.45, -2], [0.53, 1], [0.60, -1], [0.82, 0], [0.90, 1]].forEach(function (n, i) {
+        var t = n[0], c = C(t), s = sp(t), y = c[1] + n[1] * s / 2, r = s * 0.62;
+        notes += '<g class="n" style="--d:' + (i * 0.4) + 's"><ellipse cx="' + c[0].toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (r * 1.25).toFixed(1) + '" ry="' + r.toFixed(1) + '" transform="rotate(-20 ' + c[0].toFixed(1) + ' ' + y.toFixed(1) + ')"/>' +
+          '<rect x="' + (c[0] + r * 1.05).toFixed(1) + '" y="' + (y - s * 3.2).toFixed(1) + '" width="' + Math.max(0.8, th(t) * 0.9).toFixed(1) + '" height="' + (s * 3.2).toFixed(1) + '"/></g>';
+      });
+      var el = document.createElement('div');
+      el.innerHTML = '<svg class="fx-staff" viewBox="0 0 1600 460" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fxStaffG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f3dca2" stop-opacity="0"/><stop offset=".12" stop-color="#f3dca2" stop-opacity=".95"/><stop offset=".6" stop-color="#dcb96c" stop-opacity=".8"/><stop offset="1" stop-color="#dcb96c" stop-opacity=".15"/></linearGradient></defs><g class="l">' + p + '</g>' + notes + '</svg>';
       host.insertBefore(el.firstChild, host.firstChild);
     })();
     var ctx = cv.getContext('2d'); if (!ctx) return;
@@ -7026,6 +7129,29 @@
       document.querySelectorAll('.page').forEach(function (p) { mo.observe(p, { attributes: true, attributeFilter: ['class'] }); });
     }
     setTimeout(function () { arm(document.querySelector('.page.active')); }, 300);
+  })();
+  </script>
+  <!-- ============================================
+         3D PLAYER — sleeve and disc in the player bar, tilt with the pointer
+         ============================================ -->
+  <script>
+  (function () {
+    'use strict';
+    var cover = document.getElementById('player-cover'); if (!cover) return;
+    var w = document.createElement('span'); w.className = 'fx-pc';
+    cover.parentNode.insertBefore(w, cover);
+    var d = document.createElement('span'); d.className = 'fx-pc-disc'; d.setAttribute('aria-hidden', 'true');
+    w.appendChild(d); w.appendChild(cover);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var foot = document.querySelector('footer'), bar = foot && foot.querySelector('.player-bar');
+    if (reduce || !bar) return;
+    foot.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      var r = foot.getBoundingClientRect();
+      bar.style.setProperty('--pry', (((e.clientX - r.left) / r.width - 0.5) * 5).toFixed(2) + 'deg');
+      bar.style.setProperty('--prx', ((0.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2) + 'deg');
+    }, { passive: true });
+    foot.addEventListener('pointerleave', function () { bar.style.setProperty('--pry', '0deg'); bar.style.setProperty('--prx', '0deg'); });
   })();
   </script>
  </body>
