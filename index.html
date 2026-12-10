@@ -2206,6 +2206,40 @@
         .fx-staff .n { fill: #fff3cf; animation: fxNote 3.6s ease-in-out infinite; animation-delay: var(--d); }
         @keyframes fxNote { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
         @media (prefers-reduced-motion: reduce) { .fx-staff .n { animation: none; } }
+
+        /* ---------- section tiles as record sleeves with cover art ---------- */
+        .centered-grid-2-inner { max-width: 760px; gap: 2.4rem; }
+        .album-card { background: none !important; perspective: 900px; }
+        .album-card:hover { transform: none; }
+        .album-card > .relative { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+        .album-card:hover > .relative, .album-card:focus-visible > .relative { transform: rotateY(-16deg) rotateX(4deg) translateY(-8px); }
+        .album-card > .relative::before { content: ''; position: absolute; top: 5%; left: 5%; width: 90%; height: 90%; border-radius: 50%; background: radial-gradient(circle, var(--accent) 0 17%, #0a0a0a 17.5% 19%, transparent 19.5%), repeating-radial-gradient(circle, #171717 0 2px, #050505 2px 4px); transform: translateZ(-2px); transition: transform .6s cubic-bezier(.2,.7,.2,1); box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+        .album-card:hover > .relative::before, .album-card:focus-visible > .relative::before { transform: translateZ(-2px) translateX(26%) rotate(40deg); }
+        .album-card .aspect-square { position: relative; z-index: 1; overflow: hidden; border-radius: 10px !important; box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), 0 0 60px -14px var(--accent-glow), 0 0 0 1px rgba(255,255,255,.1); background-size: cover !important; background-position: center !important; }
+        .album-card .aspect-square::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+            background:
+              radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 62%, #fff, transparent), radial-gradient(1.5px 1.5px at 47% 30%, #fff3cf, transparent), radial-gradient(1px 1px at 66% 78%, #fff, transparent), radial-gradient(1.5px 1.5px at 82% 22%, #fff, transparent), radial-gradient(1px 1px at 90% 58%, #fff3cf, transparent), radial-gradient(1px 1px at 38% 88%, #fff, transparent), radial-gradient(1px 1px at 58% 10%, #fff, transparent),
+              radial-gradient(70% 60% at 80% 15%, rgba(255,255,255,.22), transparent 70%),
+              linear-gradient(115deg, rgba(255,255,255,.2), rgba(255,255,255,0) 36%, rgba(4,7,20,.45)); }
+        .album-card[onclick*="'arts'"] .aspect-square { background-image: url(./media/tile-arts.jpg) !important; }
+        .album-card[onclick*="'news'"] .aspect-square { background-image: url(./media/tile-news.jpg) !important; }
+        .album-card[onclick*="'music-prod'"] .aspect-square { background-image: url(./media/tile-music.jpg) !important; }
+        .album-card[onclick*="'video-prod'"] .aspect-square { background-image: url(./media/tile-video.jpg) !important; }
+        .album-card[onclick*="'arts'"] .aspect-square > svg, .album-card[onclick*="'news'"] .aspect-square > svg, .album-card[onclick*="'music-prod'"] .aspect-square > svg, .album-card[onclick*="'video-prod'"] .aspect-square > svg { display: none; }
+        .album-card[onclick] .aspect-square::after { background: linear-gradient(115deg, rgba(255,255,255,.22), rgba(255,255,255,0) 36%, rgba(4,7,20,.3)); mix-blend-mode: soft-light; }
+        .album-card .play-overlay { z-index: 2; border-radius: 10px; background: rgba(4,7,20,.35); }
+        .album-card h3 { font-family: var(--f-serif); font-weight: 400; font-size: 1.35rem; letter-spacing: -.01em; margin-top: 6px; }
+        @media (prefers-reduced-motion: reduce) { .album-card > .relative, .album-card > .relative::before { transition: none; } }
+        a.album-card[href*="mandochord"] > .relative > div:first-child { background: url(./media/tile-mandochord.jpg) center/cover !important; }
+        a.album-card[href*="choriadlab"] > .relative > div:first-child { background: url(./media/tile-choriad.jpg) center/cover !important; }
+        a.album-card[href*="fuguelens"] > .relative > div:first-child { background: url(./media/tile-fuguelens.jpg) center/cover !important; }
+        a.album-card[href*="mandoscore"] > .relative > div:first-child { background: url(./media/tile-mandoscore.jpg) center/cover !important; }
+        a.album-card[href] > .relative > div:first-child > * { display: none !important; }
+        a.album-card[href] > .relative > div:first-child { border-radius: 10px !important; position: relative; z-index: 1; box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), 0 0 60px -14px var(--accent-glow), 0 0 0 1px rgba(255,255,255,.1); }
+        #page-contact > section .w-52.h-52 { background: url(./media/tile-contact.jpg) center/cover !important; border-radius: 10px; border: 1px solid var(--accent-glow); box-shadow: 0 30px 60px -22px rgba(0,0,0,.85), 0 0 60px -10px var(--accent-glow); animation: fxFloat 7s ease-in-out infinite; }
+        #page-contact > section .w-52.h-52 > svg { display: none; }
+        .fx-hero-in > .page-cover-img, .fx-hero-in > .w-52.h-52 { animation: fxHeroIn .9s cubic-bezier(.2,.7,.2,1) both, fxFloat 7s ease-in-out .9s infinite !important; }
+        @media (prefers-reduced-motion: reduce) { .fx-hero-in > .page-cover-img, .fx-hero-in > .w-52.h-52 { animation: none !important; opacity: 1 !important; } }
   </style>
  </head>
  <body class="antialiased bg-black text-white">
