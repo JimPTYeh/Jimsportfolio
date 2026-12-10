@@ -6860,7 +6860,7 @@
       items.forEach(function (it, i) { it.b.addEventListener('click', function () { if (row.classList.contains('is-drag')) return; openAt(i); }); });
       pull.querySelector('.fx-pull-go').addEventListener('click', function () { close(true); });
       pull.querySelector('.fx-pull-back').addEventListener('click', function () { close(false); });
-      pull.addEventListener('click', function (e) { if (e.target === pull) close(false); });
+      pull.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('.fx-pull-cover, .fx-pull-disc, .fx-pull-text'))) close(false); });
       document.addEventListener('keydown', function (e) {
         if (cur < 0) return;
         if (e.key === 'Escape') { close(false); }
