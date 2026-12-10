@@ -2358,6 +2358,13 @@
         /* blend modes flatten a 3D box, so the sheen on these faces is plain light */
         .album-card[onclick] .aspect-square::after, .album-card .aspect-square::after, .fx-pull-cover::after { mix-blend-mode: normal !important; opacity: .38; }
         @media (prefers-reduced-motion: reduce) { .fx-sleeve, .fx-pull-disc i, .fx-sleeve-disc i, .fx-sleeve-disc::after { animation: none !important; } }
+
+        /* phones: sleeve sits top-left, the star flare moves to the right edge */
+        @media (max-width: 760px) {
+            .fx-sleeve { align-self: flex-start; margin-left: 4px; }
+            .fx-sky::after { right: -210px; top: 40px; }
+        }
+        html.fx-zh [data-czh] { font-family: var(--f-han), var(--f-sans); letter-spacing: .02em; }
   </style>
  </head>
  <body class="antialiased bg-black text-white">
@@ -3419,16 +3426,16 @@
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 05</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CUC</span><span class="conf-sep">·</span>
-            <span class="conf-name">AI · Music · Humanities Workshop (Young Scholar Program)</span>
+            <span class="conf-aff" data-czh="中國傳媒大學">CUC</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="人工智慧、音樂與人文：「青年學人成長計畫」工作坊">AI · Music · Humanities Workshop (Young Scholar Program)</span>
            </div>
            <span class="chinese-title">Harmonizing Humanity and AI: Exploring Synergistic Mechanisms in AIGC Musical Compositions<br/><em style="color:#9ca3af;font-size:0.78rem;">— Jim PoTseng Yeh</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2019 · 06</span><span class="conf-sep">·</span>
-            <span class="conf-aff">GeiDai</span><span class="conf-sep">·</span>
-            <span class="conf-name">Sound &amp; Acoustic Arts, Graduate School of Music (Tokyo Univ. of the Arts)</span>
+            <span class="conf-aff" data-czh="東京藝術大學">GeiDai</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="東京藝術大學大學院音樂研究科音樂音響創造專業">Sound &amp; Acoustic Arts, Graduate School of Music (Tokyo Univ. of the Arts)</span>
            </div>
            <span class="chinese-title">中国語アカペラ歌曲制作の録音とミキシングの技法研究<br/><em style="color:#9ca3af;font-size:0.78rem;">— Jim PoTseng Yeh · 東京藝術大学 (Japanese)</em></span>
           </div>
@@ -3451,200 +3458,200 @@
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2026 · 12</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CAAEA</span><span class="conf-sep">·</span>
-            <span class="conf-name">5th National Arts Management Master &amp; PhD Forum (Second Prize, Young Scholars)</span>
+            <span class="conf-aff" data-czh="中國藝術管理教育學會">CAAEA</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="第五屆全國藝術管理碩博士論壇（青年學者組二等獎）">5th National Arts Management Master &amp; PhD Forum (Second Prize, Young Scholars)</span>
            </div>
            <span class="chinese-title">以词召象：艺格符换视角下艺术管理者在多模态人工智能协作中的中介作用<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2026 · 12</span><span class="conf-sep">·</span>
-            <span class="conf-aff">THU</span><span class="conf-sep">·</span>
-            <span class="conf-name">2026 Tsinghua Cultural &amp; Creative Forum</span>
+            <span class="conf-aff" data-czh="清華大學">THU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="2026 清華文創論壇">2026 Tsinghua Cultural &amp; Creative Forum</span>
            </div>
            <span class="chinese-title">谱之为媒：中国传统乐谱的媒介转译与具身传承<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 畢乙鑫, 張競</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2026 · 11</span><span class="conf-sep">·</span>
-            <span class="conf-aff">SACS</span><span class="conf-sep">·</span>
-            <span class="conf-name">Sichuan Art Communication Society 2026 Annual Meeting (Outstanding Paper)</span>
+            <span class="conf-aff" data-czh="四川省藝術傳播學會">SACS</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="四川省藝術傳播學會 2026 年會（優秀論文）">Sichuan Art Communication Society 2026 Annual Meeting (Outstanding Paper)</span>
            </div>
            <span class="chinese-title">视听契约的重布：生成式智能体创作中声画关系时间性研究<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 謝雅卉</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2026 · 10</span><span class="conf-sep">·</span>
-            <span class="conf-aff">FDU</span><span class="conf-sep">·</span>
-            <span class="conf-name">Communication &amp; China · Fudan Forum 2026</span>
+            <span class="conf-aff" data-czh="復旦大學">FDU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="「媒介運作：人類傳播與世代更替」傳播與中國．復旦論壇（2026）">Communication &amp; China · Fudan Forum 2026</span>
            </div>
            <span class="chinese-title">声外之韵：减字谱的媒介留白与古琴传统的代际再生<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 楊浩晨</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2026 · 10</span><span class="conf-sep">·</span>
-            <span class="conf-aff">NTUE</span><span class="conf-sep">·</span>
-            <span class="conf-name">14th International Conference on Teacher Education (Poster)</span>
+            <span class="conf-aff" data-czh="臺北教育大學">NTUE</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="第 14 屆師資培育國際學術研討會（海報發表）">14th International Conference on Teacher Education (Poster)</span>
            </div>
            <span class="chinese-title">AI 賦能下的人機協作音樂教學創新：跨音樂學與傳播學的網站工具開發與實踐<br/><em style="color:#9ca3af;font-size:0.78rem;">— 周岳澄, 葉柏增</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2025 · 12</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CUC</span><span class="conf-sep">·</span>
-            <span class="conf-name">Digital Era Music Communication &amp; AI Talent Symposium</span>
+            <span class="conf-aff" data-czh="中國傳媒大學">CUC</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="2025「數位時代的音樂傳播」暨「人工智慧時代數位音樂產業人才培養」學術研討會">Digital Era Music Communication &amp; AI Talent Symposium</span>
            </div>
            <span class="chinese-title">共奏的"合音"：人机协同生成音乐作品的主体性研究——以 Suno 为例<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2025 · 12</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CAMEA</span><span class="conf-sep">·</span>
-            <span class="conf-name">National Arts Management Master &amp; PhD Forum</span>
+            <span class="conf-aff" data-czh="中國藝術管理教育學會">CAMEA</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="2025 年全國藝術管理專業碩博士論壇">National Arts Management Master &amp; PhD Forum</span>
            </div>
            <span class="chinese-title">算法与审美的对话：人机协同视角下艺术管理者的多模态决策实践研究<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 陳樂洋</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2025 · 09</span><span class="conf-sep">·</span>
-            <span class="conf-aff">XYUE</span><span class="conf-sep">·</span>
-            <span class="conf-name">13th Gushi &amp; Min-Tai Relations Symposium</span>
+            <span class="conf-aff" data-czh="廈門大學臺灣研究院">XYUE</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="第十三屆固始與閩臺淵源關係研討會">13th Gushi &amp; Min-Tai Relations Symposium</span>
            </div>
            <span class="chinese-title">数字时代根亲文化传播与重构：社交媒体中的"寻根之旅"<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2025 · 07</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CUC</span><span class="conf-sep">·</span>
-            <span class="conf-name">2nd Museum Communication Academic Workshop</span>
+            <span class="conf-aff" data-czh="中國傳媒大學">CUC</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="2025 第二屆博物館傳播學術工作坊">2nd Museum Communication Academic Workshop</span>
            </div>
            <span class="chinese-title">听觉文化的视听编年：媒介、记忆与流行时代的展览叙事——以《摩登时代：唱片转动·流行诞生》为例<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 章林欣</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2025 · 07</span><span class="conf-sep">·</span>
-            <span class="conf-aff">XMU</span><span class="conf-sep">·</span>
-            <span class="conf-name">11th Cross-Strait Students Forum</span>
+            <span class="conf-aff" data-czh="廈門大學">XMU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="第十一屆「兩岸學子論壇」">11th Cross-Strait Students Forum</span>
            </div>
            <span class="chinese-title">平台社会视域下两岸闽南语流行歌曲传播机制研究<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 孫茂寧</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2025 · 01</span><span class="conf-sep">·</span>
-            <span class="conf-aff">PKU</span><span class="conf-sep">·</span>
-            <span class="conf-name">China Cultural Industries New Year Forum</span>
+            <span class="conf-aff" data-czh="北京大學">PKU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="中國文化產業新年論壇">China Cultural Industries New Year Forum</span>
            </div>
            <span class="chinese-title">"城市音乐网"的多维建构与创新发展——以台北街头艺术表演为例<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 鄧源</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 11</span><span class="conf-sep">·</span>
-            <span class="conf-aff">THU</span><span class="conf-sep">·</span>
-            <span class="conf-name">2024 Tsinghua Cultural &amp; Creative Forum</span>
+            <span class="conf-aff" data-czh="清華大學">THU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="2024 清華文創論壇">2024 Tsinghua Cultural &amp; Creative Forum</span>
            </div>
            <span class="chinese-title">地域文化的"记忆玩伴"：以玩偶为媒介的中国创意旅游路径建构<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 鄧源</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 10</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CCATM</span><span class="conf-sep">·</span>
-            <span class="conf-name">National Cultural Tourism Economics Symposium</span>
+            <span class="conf-aff" data-czh="中央文化和旅遊管理幹部學院">CCATM</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="全國中青年學者文旅經濟研討會">National Cultural Tourism Economics Symposium</span>
            </div>
            <span class="chinese-title">音乐节走进县城：深度媒介化与城市传播的现代化——以台湾地区三个国际知名音乐节为例<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 龔沈希</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 07</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CUC</span><span class="conf-sep">·</span>
-            <span class="conf-name">1st Museum Communication Academic Workshop</span>
+            <span class="conf-aff" data-czh="中國傳媒大學">CUC</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="首屆博物館傳播學術工作坊">1st Museum Communication Academic Workshop</span>
            </div>
            <span class="chinese-title">博物馆中空间媒介的声境转向——以中国近现代新闻出版博物馆音像出版馆为例<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 鄭淑芬</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 06</span><span class="conf-sep">·</span>
-            <span class="conf-aff">XMU</span><span class="conf-sep">·</span>
-            <span class="conf-name">4th Cross-Strait Spoken Communication Symposium</span>
+            <span class="conf-aff" data-czh="廈門大學">XMU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="第四屆海峽兩岸口語傳播學術研討會">4th Cross-Strait Spoken Communication Symposium</span>
            </div>
            <span class="chinese-title">新媒体赋能闽南语歌曲传播：音乐综艺节目中闽南语音乐传播机制研究<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 伍晴川</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 06</span><span class="conf-sep">·</span>
-            <span class="conf-aff">SZU</span><span class="conf-sep">·</span>
-            <span class="conf-name">China Arts Theory · Arts Management Committee</span>
+            <span class="conf-aff" data-czh="深圳大學">SZU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="中國藝術學理論學會藝術管理專業委員會年會">China Arts Theory · Arts Management Committee</span>
            </div>
            <span class="chinese-title">"艺格符换"思维养成：数字智能时代下两岸三地音乐艺术管理人才培养路径探究<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 錢憶松, 唐立漢</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 06</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CUC</span><span class="conf-sep">·</span>
-            <span class="conf-name">Digital Era Music Communication Forum</span>
+            <span class="conf-aff" data-czh="中國傳媒大學">CUC</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="「數位時代的音樂傳播」學術論壇">Digital Era Music Communication Forum</span>
            </div>
            <span class="chinese-title">流行音乐传播的创新舞台：台湾地区高校流行音乐教育学科建设与实践策略探究<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 伍晴川</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 04</span><span class="conf-sep">·</span>
-            <span class="conf-aff">NUA</span><span class="conf-sep">·</span>
-            <span class="conf-name">1st National Music Sociology Symposium</span>
+            <span class="conf-aff" data-czh="南京藝術學院">NUA</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="首屆全國音樂社會學學術研討會">1st National Music Sociology Symposium</span>
            </div>
            <span class="chinese-title">"对岸"的想象——音乐综艺节目《声生不息》中的两岸三地文化认同建构<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2024 · 01</span><span class="conf-sep">·</span>
-            <span class="conf-aff">PKU</span><span class="conf-sep">·</span>
-            <span class="conf-name">China Cultural Industries New Year Forum</span>
+            <span class="conf-aff" data-czh="北京大學">PKU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="中國文化產業新年論壇">China Cultural Industries New Year Forum</span>
            </div>
            <span class="chinese-title">城市文化集体记忆的图像媒介：西安地铁站标在古今连结中的角色探析<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 孫茂寧</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2023 · 12</span><span class="conf-sep">·</span>
-            <span class="conf-aff">TJMUC</span><span class="conf-sep">·</span>
-            <span class="conf-name">2023 Higher Arts Pop Music Education Forum</span>
+            <span class="conf-aff" data-czh="天津傳媒學院">TJMUC</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="2023 高等藝術院校流行音樂專業教育論壇">2023 Higher Arts Pop Music Education Forum</span>
            </div>
            <span class="chinese-title">中国流行音乐教育何以破层——基于台湾地区流行音乐专业学生传播思维建构的思考<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 伍晴川</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2023 · 11</span><span class="conf-sep">·</span>
-            <span class="conf-aff">SHCM</span><span class="conf-sep">·</span>
-            <span class="conf-name">4th Arts Management Graduate Forum</span>
+            <span class="conf-aff" data-czh="上海音樂學院">SHCM</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="「超融合與邊界重構」第四屆藝術管理研究生論壇">4th Arts Management Graduate Forum</span>
            </div>
            <span class="chinese-title">解构机械技术下的沉浸式连续叙事空间——以情境舞台剧"梦回巴国"为例<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 朱王憶</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2023 · 11</span><span class="conf-sep">·</span>
-            <span class="conf-aff">CSJHS</span><span class="conf-sep">·</span>
-            <span class="conf-name">Taiwan / Overseas Chinese Media Subforum</span>
+            <span class="conf-aff" data-czh="中國新聞史學會">CSJHS</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="臺灣與海外華文傳媒專業委員會分論壇">Taiwan / Overseas Chinese Media Subforum</span>
            </div>
            <span class="chinese-title">基于流行音乐排行榜揭示阅听众喜好偏向的音乐传播研究——以台湾地区音乐串流平台 KKBOX 为例<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2023 · 11</span><span class="conf-sep">·</span>
-            <span class="conf-aff">HZNU</span><span class="conf-sep">·</span>
-            <span class="conf-name">"Cultural Creative China" Symposium</span>
+            <span class="conf-aff" data-czh="杭州師範大學">HZNU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="「文創中國：兩岸文脈與數智人生」學術研討會">"Cultural Creative China" Symposium</span>
            </div>
            <span class="chinese-title">《声生不息宝岛季》中两岸流行音乐文化的共情传播路径研究<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2023 · 11</span><span class="conf-sep">·</span>
-            <span class="conf-aff">NWU</span><span class="conf-sep">·</span>
-            <span class="conf-name">Chinese Modernization &amp; Digital Communication Forum</span>
+            <span class="conf-aff" data-czh="西北大學">NWU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="中國式現代化與數位傳播論壇">Chinese Modernization &amp; Digital Communication Forum</span>
            </div>
            <span class="chinese-title">绽放在数字时代的声音芬芳——中国传统音乐文化在短视频平台的传承与创新<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增</em></span>
           </div>
           <div class="conf-row bilingual-item">
            <div class="conf-meta">
             <span class="conf-year">2023 · 10</span><span class="conf-sep">·</span>
-            <span class="conf-aff">NTNU</span><span class="conf-sep">·</span>
-            <span class="conf-name">Pop Music Cross-Domain Development International Symposium</span>
+            <span class="conf-aff" data-czh="臺灣師範大學">NTNU</span><span class="conf-sep">·</span>
+            <span class="conf-name" data-czh="流行音樂跨域發展國際研討會">Pop Music Cross-Domain Development International Symposium</span>
            </div>
            <span class="chinese-title">以社会网络分析法浅析台湾地区华语歌手与词曲作者的关系网<br/><em style="color:#9ca3af;font-size:0.78rem;">— 葉柏增, 趙鹿鳴</em></span>
           </div>
@@ -7596,6 +7603,10 @@
     }
     /* pairs that already have a hover translation: swap which language is on top */
     function swap(on) {
+      document.querySelectorAll('[data-czh]').forEach(function (el) {
+        if (on && !el.hasAttribute('data-en')) { var en = norm(el.textContent); el.setAttribute('data-en', en); el.textContent = el.getAttribute('data-czh'); el.setAttribute('title', en); }
+        else if (!on && el.hasAttribute('data-en')) { el.textContent = el.getAttribute('data-en'); el.removeAttribute('data-en'); el.removeAttribute('title'); }
+      });
       document.querySelectorAll('.bilingual-text, .hero-bilingual, .lecture-tag').forEach(function (el) {
         var sp = null; for (var i = 0; i < el.children.length; i++) if (el.children[i].classList.contains('chinese-hover')) sp = el.children[i];
         if (!sp) return;
