@@ -1908,6 +1908,17 @@
             .fx-np-meta p { font-size: 15px; } .fx-np-list { display: none; } .fx-np-bar { margin-top: 20px; }
         }
         @media (prefers-reduced-motion: reduce) { .fx-deck-rec, .fx-case-disc::after, .fx-hero-play .d { animation: none; } .fx-np.is-open { animation: none; } }
+
+        /* ---------- digital human (3D model, bottom-right) ---------- */
+        .fx-dh { position: fixed; right: 18px; bottom: 82px; width: 156px; z-index: 96; display: none; flex-direction: column; align-items: center; pointer-events: none; }
+        body.fx-dh-on .fx-dh { display: flex; }
+        body.fx-dh-on #pixel-jim-stage { display: none !important; }
+        .fx-dh model-viewer { width: 156px; height: 214px; background: transparent; pointer-events: auto; cursor: grab; --poster-color: transparent; }
+        .fx-dh model-viewer:active { cursor: grabbing; }
+        .fx-dh::before { content: ''; position: absolute; left: 14%; right: 14%; bottom: 30px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, var(--accent-glow), transparent); filter: blur(6px); }
+        .fx-dh-tag { margin-top: -6px; padding: 5px 12px; border-radius: 999px; background: rgba(8,10,18,.82); border: 1px solid rgba(255,255,255,.16); font-size: 11px; color: #e5e7eb; white-space: nowrap; display: flex; gap: 8px; align-items: baseline; }
+        .fx-dh-tag b { font-weight: 700; } .fx-dh-tag span { color: #9ca3af; }
+        @media (max-width: 760px) { .fx-dh { right: 6px; bottom: 74px; width: 104px; } .fx-dh model-viewer { width: 104px; height: 146px; } .fx-dh-tag { font-size: 10px; padding: 4px 9px; } }
   </style>
  </head>
  <body class="antialiased bg-black text-white">
@@ -6591,6 +6602,35 @@
       window.fxOpenNowPlaying = openNP;
       sync();
     })();
+  })();
+  </script>
+  <!-- ============================================
+         3D LAYER — digital human (GLB model shown with model-viewer)
+         ============================================ -->
+  <script>
+  (function () {
+    'use strict';
+    function start() {
+      var s = document.createElement('script'); s.type = 'module'; s.src = './js/model-viewer.min.js';
+      s.onerror = function () { /* library missing: keep the pixel walker */ };
+      s.onload = function () {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var box = document.createElement('div'); box.className = 'fx-dh';
+        var mv = document.createElement('model-viewer');
+        mv.setAttribute('src', './media/digital-human.glb');
+        mv.setAttribute('alt', "Low-poly 3D model of Jim's digital human in a starry cape");
+        mv.setAttribute('camera-controls', ''); mv.setAttribute('disable-zoom', ''); mv.setAttribute('disable-pan', '');
+        mv.setAttribute('interaction-prompt', 'none'); mv.setAttribute('camera-orbit', '-25deg 82deg 105%');
+        mv.setAttribute('exposure', '0.9'); mv.setAttribute('shadow-intensity', '0'); mv.setAttribute('loading', 'eager');
+        if (!reduce) { mv.setAttribute('auto-rotate', ''); mv.setAttribute('rotation-per-second', '26deg'); mv.setAttribute('auto-rotate-delay', '0'); }
+        var tag = document.createElement('div'); tag.className = 'fx-dh-tag'; tag.innerHTML = '<b>Digital Human</b><span>數字人</span>';
+        box.appendChild(mv); box.appendChild(tag); document.body.appendChild(box);
+        mv.addEventListener('load', function () { document.body.classList.add('fx-dh-on'); });
+        mv.addEventListener('error', function () { box.remove(); });
+      };
+      document.head.appendChild(s);
+    }
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 1200);
   })();
   </script>
  </body>
