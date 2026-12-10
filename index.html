@@ -2231,12 +2231,12 @@
         .album-card .play-overlay { z-index: 2; border-radius: 10px; background: rgba(4,7,20,.35); }
         .album-card h3 { font-family: var(--f-serif); font-weight: 400; font-size: 1.35rem; letter-spacing: -.01em; margin-top: 6px; }
         @media (prefers-reduced-motion: reduce) { .album-card > .relative, .album-card > .relative::before { transition: none; } }
-        a.album-card[href*="mandochord"] > .relative > div:first-child { background: url(./media/tile-mandochord.jpg) center/cover !important; }
-        a.album-card[href*="choriadlab"] > .relative > div:first-child { background: url(./media/tile-choriad.jpg) center/cover !important; }
-        a.album-card[href*="fuguelens"] > .relative > div:first-child { background: url(./media/tile-fuguelens.jpg) center/cover !important; }
-        a.album-card[href*="mandoscore"] > .relative > div:first-child { background: url(./media/tile-mandoscore.jpg) center/cover !important; }
-        a.album-card[href] > .relative > div:first-child > * { display: none !important; }
-        a.album-card[href] > .relative > div:first-child { border-radius: 10px !important; position: relative; z-index: 1; box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), 0 0 60px -14px var(--accent-glow), 0 0 0 1px rgba(255,255,255,.1); }
+        a.album-card[href*="mandochord"] > .relative > .aspect-square { background: url(./media/tile-mandochord.jpg) center/cover !important; }
+        a.album-card[href*="choriadlab"] > .relative > .aspect-square { background: url(./media/tile-choriad.jpg) center/cover !important; }
+        a.album-card[href*="fuguelens"] > .relative > .aspect-square { background: url(./media/tile-fuguelens.jpg) center/cover !important; }
+        a.album-card[href*="mandoscore"] > .relative > .aspect-square { background: url(./media/tile-mandoscore.jpg) center/cover !important; }
+        a.album-card[href] > .relative > .aspect-square > :not(.fx-glare) { display: none !important; }
+        a.album-card[href] > .relative > .aspect-square { border-radius: 10px !important; position: relative; z-index: 1; box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), 0 0 60px -14px var(--accent-glow), 0 0 0 1px rgba(255,255,255,.1); }
         #page-contact > section .w-52.h-52 { background: url(./media/tile-contact.jpg) center/cover !important; border-radius: 10px; border: 1px solid var(--accent-glow); box-shadow: 0 30px 60px -22px rgba(0,0,0,.85), 0 0 60px -10px var(--accent-glow); animation: fxFloat 7s ease-in-out infinite; }
         #page-contact > section .w-52.h-52 > svg { display: none; }
         .fx-hero-in > .page-cover-img, .fx-hero-in > .w-52.h-52 { animation: fxHeroIn .9s cubic-bezier(.2,.7,.2,1) both, fxFloat 7s ease-in-out .9s infinite !important; }
