@@ -2036,6 +2036,8 @@
         html.fx-zh .fx-dh-tag i { display: none; }
         html.fx-zh .bilingual-text { display: block; color: rgba(245,241,228,.5); font-size: .84em; line-height: 1.6; }
         html.fx-zh .bilingual-text .chinese-hover { font-size: 1.2em !important; line-height: 1.75 !important; margin-top: 8px !important; }
+        .fx-dh { width: 170px; } .fx-dh model-viewer { width: 170px; height: 210px; }
+        @media (max-width: 760px) { .fx-dh { width: 100px; } .fx-dh model-viewer { width: 100px; height: 124px; } }
   </style>
  </head>
  <body class="antialiased bg-black text-white">
@@ -6736,7 +6738,7 @@
         mv.setAttribute('src', './media/digital-human.glb');
         mv.setAttribute('alt', "3D model of Jim's digital human in a starry cape");
         mv.setAttribute('camera-controls', ''); mv.setAttribute('disable-zoom', ''); mv.setAttribute('disable-pan', '');
-        mv.setAttribute('interaction-prompt', 'none'); mv.setAttribute('camera-orbit', '-20deg 84deg 118%');
+        mv.setAttribute('interaction-prompt', 'none'); mv.setAttribute('camera-orbit', '-22deg 80deg 125%');
         mv.setAttribute('exposure', '1.25'); mv.setAttribute('shadow-intensity', '0'); mv.setAttribute('loading', 'eager'); mv.setAttribute('autoplay', '');
         if (!reduce) { mv.setAttribute('auto-rotate', ''); mv.setAttribute('rotation-per-second', '26deg'); mv.setAttribute('auto-rotate-delay', '0'); }
         var tag = document.createElement('button'); tag.type = 'button'; tag.className = 'fx-dh-tag'; tag.setAttribute('aria-expanded', 'false'); tag.innerHTML = '<b>司律極</b><span><i>Digital Human </i>數字人</span>';
